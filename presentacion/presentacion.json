@@ -324,31 +324,18 @@
       "ruta": "diagramas/matriz_assets.svg"
     },
     {
-      "tipo": "tarjetas",
+      "tipo": "diagrama",
       "titulo": "Un dominio es una capa de negocio con jerarquía",
-      "items": [
-        {
-          "titulo": "Dominio",
-          "texto": "Capa organizativa que agrupa assets por finalidad de negocio. Se construye sobre un governed tag.",
-          "icono": "jerarquia"
-        },
-        {
-          "titulo": "Subdominio",
-          "texto": "Nivel inferior dentro de un dominio, hasta cinco niveles. Ejemplo: Finanzas, luego Impuestos.",
-          "icono": "capas"
-        },
-        {
-          "titulo": "Dominio General",
-          "texto": "`system.general_domain`: lo crea Databricks en cada cuenta y no se renombra ni se borra.",
-          "icono": "empresa"
-        },
-        {
-          "titulo": "Ficha del dominio",
-          "texto": "Nombre visible, subtítulo, descripción, dueño técnico y dueño de negocio.",
-          "icono": "lista"
-        }
-      ],
-      "notas": "Según la página de dominios (actualizada el 20 de noviembre de 2026), un dominio se construye sobre governed tags: agregar un asset al dominio equivale a aplicarle el tag. Un subdominio parte un dominio grande, por ejemplo Finance con Audit, Tax y FP&A, y puede tener sus propios subdominios. Los dominios son un concepto de cuenta, no de un workspace. En el taller los dominios son comercial, producto, logística y finanzas, y los subdominios clientes, ventas, catálogo, despachos y facturación. Advertencia de la página: tags, nombres, descripciones y subtítulos se replican globalmente, así que no deben llevar datos personales."
+      "notas": "Según la página de dominios (actualizada el 20 de noviembre de 2026), un dominio se construye sobre governed tags: agregar un asset al dominio equivale a aplicarle el tag. Un subdominio parte un dominio grande, por ejemplo Finance con Audit, Tax y FP&A, y puede tener sus propios subdominios. Los dominios son un concepto de cuenta, no de un workspace. En el taller los dominios son comercial, producto, logística y finanzas, y los subdominios clientes, ventas, catálogo, despachos y facturación. Advertencia de la página: tags, nombres, descripciones y subtítulos se replican globalmente, así que no deben llevar datos personales. Jerarquía: un subdominio puede tener sus propios subdominios, hasta cinco niveles; la página dice que el botón Create subdomain no aparece en un dominio de quinto nivel. Cada nivel es una governed tag y la jerarquía se escribe con barras, por ejemplo Ventas, Ventas/Europa y Ventas/Europa/Francia; al crear un subdominio se antepone la tag del padre. Un asset con la tag Ventas/Europa/Francia aparece en Francia y en su padre directo, Europa, pero no recibe automáticamente las tags de los niveles superiores ni aparece en Ventas; el contador de un dominio solo cuenta los assets con su propia tag. Un asset puede estar en varios dominios o subdominios. Databricks no usa el término macro dominio: el dominio de primer nivel cumple ese papel. Los subdominios se gestionan a nivel de workspace; la gestión a nivel de cuenta no está disponible en esta versión. El ejemplo Ventas, Europa y Francia viene de la documentación. En el taller se usan dos niveles: dominio y subdominio.",
+      "ruta": "diagramas/jerarquia_dominios.svg",
+      "titulo_panel": "Cómo funciona",
+      "puntos": [
+        "**Hasta 5 niveles**: cada subdominio puede tener los suyos.",
+        "**La jerarquía va en la tag**: `Ventas/Europa/Francia`.",
+        "**Un asset sube un nivel**: aparece en su padre directo y en ningún otro.",
+        "**Dominio General**: `system.general_domain`, lo crea Databricks.",
+        "**Ficha**: nombre visible, subtítulo, descripción y dos dueños."
+      ]
     },
     {
       "tipo": "tarjetas",
