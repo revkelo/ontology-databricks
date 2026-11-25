@@ -27,9 +27,6 @@ measures:
   - name: Facturación
     expr: SUM(valor_total)
     synonyms: ['facturado', 'valor facturado']
-  - name: Facturas
-    expr: COUNT(1)
-    synonyms: ['cantidad de facturas']
   - name: Cartera vencida
     expr: SUM(valor_total) FILTER (WHERE estado_pago = 'Vencida')
     synonyms: ['mora', 'deuda vencida']
