@@ -6,13 +6,13 @@ __pycache__/
 .databricks/
 .vscode/
 
-# Presentacion: imagenes de Databricks (con derechos de autor), render y archivo generado
-presentacion/imgs/
-presentacion/revision/
-presentacion/*.pptx
-presentacion/skill-respaldo/
+# Presentación: renders temporales y el respaldo local de la skill (no se suben)
 presentacion/revision*/
-presentacion/*.pdf
-presentacion/guia_ejecucion/imgs/
 presentacion/guia_ejecucion/revision/
-presentacion/guia_ejecucion/*.pdf
+presentacion/skill-respaldo/
+
+# Imágenes que ninguna presentación ni guía usa
+presentacion/imgs/cert_menu_page.png
+presentacion/imgs/snippet_recorte.png
+presentacion/guia_ejecucion/imgs/cert_menu_page.png
+presentacion/guia_ejecucion/imgs/mv_editor.png
