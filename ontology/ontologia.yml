@@ -1,6 +1,6 @@
 # Fuente única de verdad del laboratorio. De aquí salen: comentarios, tags,
 # llaves PK/FK en Unity Catalog y las instrucciones del espacio Genie.
-catalogo: ontology_lab
+catalogo: workspace
 
 dominios:
   comercial:

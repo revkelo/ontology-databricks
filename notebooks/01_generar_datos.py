@@ -8,7 +8,7 @@
 
 from pyspark.sql import functions as F
 
-CAT = "ontology_lab"
+CAT = "workspace"
 N_CLIENTES, N_PRODUCTOS, N_PEDIDOS = 500, 80, 5000
 
 

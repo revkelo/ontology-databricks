@@ -4,7 +4,7 @@
 métricas y sinónimos) mejora las respuestas de Genie.
 
 ## Requisitos
-- Workspace de Databricks con Unity Catalog y permiso `CREATE CATALOG` (o un catálogo existente).
+- Workspace de Databricks (sirve Free Edition) con Unity Catalog. Se usa el catálogo `workspace`.
 - SQL Warehouse (serverless recomendado) y un clúster o serverless para los notebooks.
 
 ## Pasos
