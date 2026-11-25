@@ -12,8 +12,14 @@ CAT = "workspace"
 N_CLIENTES, N_PRODUCTOS, N_PEDIDOS = 500, 80, 5000
 
 
+def aleatorio(id_col, semilla):
+    """Número pseudoaleatorio entre 0 y 1, determinista por fila (hash del id y de la semilla).
+    No usa rand(): un rand() repetido dentro de varios when() se evalúa por separado y descuadra los porcentajes."""
+    return F.pmod(F.hash(F.col(id_col), F.lit(semilla)), F.lit(1000)) / 1000.0
+
+
 def pick(col, opciones):
-    """Elige un valor de la lista según un número aleatorio entre 0 y 1."""
+    """Elige un valor de la lista según un número entre 0 y 1 (reparto uniforme entre las opciones)."""
     n = len(opciones)
     expr = F.lit(opciones[-1])
     for i in reversed(range(n - 1)):
@@ -53,16 +59,16 @@ guardar(productos, "producto", "productos")
 ciudades = ["Medellín", "Bogotá", "Cali", "Barranquilla", "Bucaramanga"]
 clientes = (serie(N_CLIENTES, "cliente_id")
     .withColumn("nombre", F.concat(F.lit("Cliente "), F.col("cliente_id")))
-    .withColumn("segmento", pick(F.rand(2), ["Corporativo", "Pyme", "Personas"]))
-    .withColumn("ciudad", pick(F.rand(3), ciudades))
+    .withColumn("segmento", pick(aleatorio("cliente_id", 2), ["Corporativo", "Pyme", "Personas"]))
+    .withColumn("ciudad", pick(aleatorio("cliente_id", 3), ciudades))
     .withColumn("fecha_alta", fecha("2023-01-01", 700, 4)))
 guardar(clientes, "comercial", "clientes")
 
 pedidos = (serie(N_PEDIDOS, "pedido_id")
     .withColumn("cliente_id", (F.rand(5) * N_CLIENTES + 1).cast("int"))
     .withColumn("fecha_pedido", fecha("2025-01-01", 330, 6))
-    .withColumn("canal", pick(F.rand(7), ["Tienda", "Web", "Distribuidor"]))
-    .withColumn("estado", pick(F.rand(8), ["Cerrado"] * 8 + ["Abierto", "Cancelado"])))
+    .withColumn("canal", pick(aleatorio("pedido_id", 7), ["Tienda", "Web", "Distribuidor"]))
+    .withColumn("estado", pick(aleatorio("pedido_id", 8), ["Cerrado"] * 8 + ["Abierto", "Cancelado"])))
 guardar(pedidos, "comercial", "pedidos")
 
 # 1 a 3 líneas por pedido; el producto depende de pedido y línea, así no se repite dentro del pedido
@@ -81,7 +87,7 @@ despachos = (spark.table(f"{CAT}.comercial.pedidos").filter("estado <> 'Cancelad
     .withColumn("despacho_id", F.col("pedido_id"))
     .withColumn("fecha_despacho", F.date_add("fecha_pedido", (F.rand(12) * 3).cast("int") + 1))
     .withColumn("dias", (F.rand(13) * 8 + 1).cast("int"))
-    .withColumn("estado_entrega", pick(F.rand(14), ["Entregado"] * 17 + ["En ruta", "En ruta", "Devuelto"]))
+    .withColumn("estado_entrega", pick(aleatorio("pedido_id", 14), ["Entregado"] * 17 + ["En ruta", "En ruta", "Devuelto"]))
     .withColumn("fecha_entrega", F.when(F.col("estado_entrega") == "Entregado",
                                         F.date_add("fecha_despacho", F.col("dias"))))
     .select("despacho_id", "pedido_id", "fecha_despacho", "fecha_entrega", "estado_entrega"))
@@ -93,6 +99,6 @@ valores = (spark.table(f"{CAT}.comercial.pedido_detalle").groupBy("pedido_id")
 facturas = (spark.table(f"{CAT}.comercial.pedidos").filter("estado = 'Cerrado'").join(valores, "pedido_id")
     .withColumn("factura_id", F.col("pedido_id"))
     .withColumn("fecha_factura", F.date_add("fecha_pedido", 2))
-    .withColumn("estado_pago", pick(F.rand(15), ["Pagada"] * 7 + ["Pendiente", "Pendiente", "Vencida"]))
+    .withColumn("estado_pago", pick(aleatorio("pedido_id", 15), ["Pagada"] * 7 + ["Pendiente", "Pendiente", "Vencida"]))
     .select("factura_id", "pedido_id", "fecha_factura", "valor_total", "estado_pago"))
 guardar(facturas, "finanzas", "facturas")
