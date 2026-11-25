@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 444" width="740" height="444" role="img" aria-labelledby="mv-yaml-title mv-yaml-desc">
+<title id="mv-yaml-title">Definición YAML de la metric view de ventas</title>
+<desc id="mv-yaml-desc">YAML con origen, dos joins, un filtro, dos dimensiones y dos medidas.</desc>
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 10 4, 0 8" fill="#5F6B7A"/></marker>
+<marker id="arrow-accent" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 10 4, 0 8" fill="#007AA6"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="8" y="8" width="724" height="428" rx="8" fill="#F6F8FB" stroke="#C9D3E0" stroke-width="1"/>
+<text y="34.0" font-size="16" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="28.0" fill="#003865">version:</tspan><tspan fill="#1F2933"> 1.1</tspan></text>
+<text y="53.5" font-size="16" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="28.0" fill="#003865">comment:</tspan><tspan fill="#1E6B34"> Ventas del laboratorio</tspan></text>
+<text y="73.0" font-size="16" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="28.0" fill="#003865">source:</tspan><tspan fill="#1F2933"> workspace.comercial.pedido_detalle</tspan></text>
+<text y="92.5" font-size="16" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="28.0" fill="#003865">joins:</tspan></text>
+<text y="112.0" font-size="16" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="45.6" fill="#5F6B7A">- </tspan><tspan fill="#003865">name:</tspan><tspan fill="#1F2933"> p</tspan></text>
+<text y="131.5" font-size="16" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="63.2" fill="#003865">source:</tspan><tspan fill="#1F2933"> workspace.comercial.pedidos</tspan></text>
+<text y="151.0" font-size="16" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="63.2" fill="#003865">'on':</tspan><tspan fill="#1F2933"> source.pedido_id = p.pedido_id</tspan></text>
+<text y="170.5" font-size="16" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="45.6" fill="#5F6B7A">- </tspan><tspan fill="#003865">name:</tspan><tspan fill="#1F2933"> pr</tspan></text>
+<text y="190.0" font-size="16" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="63.2" fill="#003865">source:</tspan><tspan fill="#1F2933"> workspace.producto.productos</tspan></text>
+<text y="209.5" font-size="16" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="63.2" fill="#003865">'on':</tspan><tspan fill="#1F2933"> source.producto_id = pr.producto_id</tspan></text>
+<text y="229.0" font-size="16" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="28.0" fill="#003865">filter:</tspan><tspan fill="#1F2933"> p.estado &lt;&gt; 'Cancelado'</tspan></text>
+<text y="248.5" font-size="16" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="28.0" fill="#003865">dimensions:</tspan></text>
+<text y="268.0" font-size="16" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="45.6" fill="#5F6B7A">- </tspan><tspan fill="#003865">name:</tspan><tspan fill="#1F2933"> Mes</tspan></text>
+<text y="287.5" font-size="16" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="63.2" fill="#003865">expr:</tspan><tspan fill="#1F2933"> DATE_TRUNC('MONTH', p.fecha_pedido)</tspan></text>
+<text y="307.0" font-size="16" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="45.6" fill="#5F6B7A">- </tspan><tspan fill="#003865">name:</tspan><tspan fill="#1F2933"> Canal</tspan></text>
+<text y="326.5" font-size="16" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="63.2" fill="#003865">expr:</tspan><tspan fill="#1F2933"> p.canal</tspan></text>
+<text y="346.0" font-size="16" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="28.0" fill="#003865">measures:</tspan></text>
+<text y="365.5" font-size="16" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="45.6" fill="#5F6B7A">- </tspan><tspan fill="#003865">name:</tspan><tspan fill="#1F2933"> Ventas netas</tspan></text>
+<text y="385.0" font-size="16" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="63.2" fill="#003865">expr:</tspan><tspan fill="#1F2933"> SUM(source.cantidad * source.precio_unitario)</tspan></text>
+<text y="404.5" font-size="16" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="45.6" fill="#5F6B7A">- </tspan><tspan fill="#003865">name:</tspan><tspan fill="#1F2933"> Margen</tspan></text>
+<text y="424.0" font-size="16" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="63.2" fill="#003865">expr:</tspan><tspan fill="#1F2933"> SUM((source.precio_unitario - pr.costo) * source.cantidad)</tspan></text>
+</svg>

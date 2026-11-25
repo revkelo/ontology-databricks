@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 444" width="740" height="444" role="img" aria-labelledby="mv-consulta-title mv-consulta-desc">
+<title id="mv-consulta-title">Consulta con MEASURE sobre la metric view</title>
+<desc id="mv-consulta-desc">Dos consultas con MEASURE agrupadas por canal y por mes, y un ejemplo que no funciona con SELECT estrella.</desc>
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 10 4, 0 8" fill="#5F6B7A"/></marker>
+<marker id="arrow-accent" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 10 4, 0 8" fill="#007AA6"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="8" y="8" width="724" height="428" rx="8" fill="#F6F8FB" stroke="#C9D3E0" stroke-width="1"/>
+<text y="38" font-size="17" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="28.0" fill="#5F6B7A">-- Consulta: ventas netas y margen por canal</tspan></text>
+<text y="60" font-size="17" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="28.0" fill="#2E5C9A">SELECT</tspan><tspan fill="#1F2933"> Canal,</tspan></text>
+<text y="82" font-size="17" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="46.7" fill="#2E5C9A">MEASURE</tspan><tspan fill="#1F2933">(`Ventas netas`) </tspan><tspan fill="#2E5C9A">AS</tspan><tspan fill="#1F2933"> ventas,</tspan></text>
+<text y="104" font-size="17" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="46.7" fill="#2E5C9A">MEASURE</tspan><tspan fill="#1F2933">(Margen) </tspan><tspan fill="#2E5C9A">AS</tspan><tspan fill="#1F2933"> margen</tspan></text>
+<text y="126" font-size="17" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="28.0" fill="#2E5C9A">FROM</tspan><tspan fill="#1F2933"> workspace.comercial.mv_ventas</tspan></text>
+<text y="148" font-size="17" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="28.0" fill="#2E5C9A">GROUP BY ALL</tspan></text>
+<text y="170" font-size="17" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="28.0" fill="#2E5C9A">ORDER BY</tspan><tspan fill="#1F2933"> ventas </tspan><tspan fill="#2E5C9A">DESC</tspan><tspan fill="#1F2933">;</tspan></text>
+<text y="192" font-size="17" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="28.0" fill="#1F2933"></tspan></text>
+<text y="214" font-size="17" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="28.0" fill="#5F6B7A">-- Mismas medidas, otra agrupación: por mes</tspan></text>
+<text y="236" font-size="17" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="28.0" fill="#2E5C9A">SELECT</tspan><tspan fill="#1F2933"> Mes,</tspan></text>
+<text y="258" font-size="17" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="46.7" fill="#2E5C9A">MEASURE</tspan><tspan fill="#1F2933">(`Ventas netas`) </tspan><tspan fill="#2E5C9A">AS</tspan><tspan fill="#1F2933"> ventas</tspan></text>
+<text y="280" font-size="17" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="28.0" fill="#2E5C9A">FROM</tspan><tspan fill="#1F2933"> workspace.comercial.mv_ventas</tspan></text>
+<text y="302" font-size="17" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="28.0" fill="#2E5C9A">GROUP BY ALL</tspan></text>
+<text y="324" font-size="17" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="28.0" fill="#2E5C9A">ORDER BY</tspan><tspan fill="#1F2933"> Mes;</tspan></text>
+<text y="346" font-size="17" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="28.0" fill="#1F2933"></tspan></text>
+<text y="368" font-size="17" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="28.0" fill="#5F6B7A">-- Esto NO funciona: una metric view no admite SELECT *</tspan></text>
+<text y="390" font-size="17" font-family="Consolas, 'Segoe UI', monospace" xml:space="preserve"><tspan x="28.0" fill="#9B2C22">SELECT * FROM</tspan><tspan fill="#9B2C22"> workspace.comercial.mv_ventas;</tspan></text>
+</svg>

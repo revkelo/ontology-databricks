@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 444" width="1120" height="444" role="img" aria-labelledby="modelo-taller-title modelo-taller-desc">
+<title id="modelo-taller-title">Modelo de datos del taller por dominio</title>
+<desc id="modelo-taller-desc">Cuatro dominios (producto, comercial, logística y finanzas) con siete tablas relacionadas por llaves foráneas.</desc>
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 10 4, 0 8" fill="#5F6B7A"/></marker>
+<marker id="arrow-accent" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 10 4, 0 8" fill="#007AA6"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="120" y="16" width="244" height="324" rx="8" fill="#F7F9FA" stroke="#DBE3E9" stroke-width="1"/>
+<rect x="136" y="8" width="88" height="16" rx="2" fill="#FFFFFF"/>
+<text x="144" y="20" fill="#5F6B7A" font-size="13" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif">PRODUCTO</text>
+<rect x="424" y="16" width="244" height="324" rx="8" fill="#F7F9FA" stroke="#DBE3E9" stroke-width="1"/>
+<rect x="440" y="8" width="96" height="16" rx="2" fill="#FFFFFF"/>
+<text x="448" y="20" fill="#5F6B7A" font-size="13" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif">COMERCIAL</text>
+<rect x="772" y="112" width="244" height="124" rx="8" fill="#F7F9FA" stroke="#DBE3E9" stroke-width="1"/>
+<rect x="788" y="104" width="96" height="16" rx="2" fill="#FFFFFF"/>
+<text x="796" y="116" fill="#5F6B7A" font-size="13" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif">LOGÍSTICA</text>
+<rect x="772" y="252" width="244" height="88" rx="8" fill="#F7F9FA" stroke="#DBE3E9" stroke-width="1"/>
+<rect x="788" y="244" width="88" height="16" rx="2" fill="#FFFFFF"/>
+<text x="796" y="256" fill="#5F6B7A" font-size="13" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif">FINANZAS</text>
+<path d="M446,298 H342" fill="none" stroke="#5F6B7A" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M242,264 V224" fill="none" stroke="#5F6B7A" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M546,264 V224" fill="none" stroke="#5F6B7A" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M546,156 V116" fill="none" stroke="#5F6B7A" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M794,178 H646" fill="none" stroke="#5F6B7A" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M794,298 H728 Q720,298 720,290 V210 Q720,202 712,202 H646" fill="none" stroke="#5F6B7A" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="142" y="156" width="200" height="68" rx="6" fill="#FFFFFF"/>
+<rect x="142" y="156" width="200" height="68" rx="6" fill="#FFFFFF" stroke="#003865" stroke-width="1.2"/>
+<text x="242.0" y="187" fill="#003865" font-size="17" font-weight="600" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" text-anchor="middle">categorias</text>
+<text x="242.0" y="207" fill="#5F6B7A" font-size="13" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">Una fila por categoría</text>
+<rect x="142" y="264" width="200" height="68" rx="6" fill="#FFFFFF"/>
+<rect x="142" y="264" width="200" height="68" rx="6" fill="#FFFFFF" stroke="#003865" stroke-width="1.2"/>
+<text x="242.0" y="295" fill="#003865" font-size="17" font-weight="600" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" text-anchor="middle">productos</text>
+<text x="242.0" y="315" fill="#5F6B7A" font-size="13" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">Una fila por producto</text>
+<rect x="446" y="48" width="200" height="68" rx="6" fill="#FFFFFF"/>
+<rect x="446" y="48" width="200" height="68" rx="6" fill="#FFFFFF" stroke="#003865" stroke-width="1.2"/>
+<text x="546.0" y="79" fill="#003865" font-size="17" font-weight="600" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" text-anchor="middle">clientes</text>
+<text x="546.0" y="99" fill="#5F6B7A" font-size="13" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">Una fila por cliente</text>
+<rect x="446" y="156" width="200" height="68" rx="6" fill="#FFFFFF"/>
+<rect x="446" y="156" width="200" height="68" rx="6" fill="#E5F5FB" stroke="#007AA6" stroke-width="1.6"/>
+<text x="546.0" y="187" fill="#003865" font-size="17" font-weight="600" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" text-anchor="middle">pedidos</text>
+<text x="546.0" y="207" fill="#5F6B7A" font-size="13" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">Una fila por pedido</text>
+<rect x="446" y="264" width="200" height="68" rx="6" fill="#FFFFFF"/>
+<rect x="446" y="264" width="200" height="68" rx="6" fill="#FFFFFF" stroke="#003865" stroke-width="1.2"/>
+<text x="546.0" y="295" fill="#003865" font-size="17" font-weight="600" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" text-anchor="middle">pedido_detalle</text>
+<text x="546.0" y="315" fill="#5F6B7A" font-size="13" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">Una fila por línea</text>
+<rect x="794" y="144" width="200" height="68" rx="6" fill="#FFFFFF"/>
+<rect x="794" y="144" width="200" height="68" rx="6" fill="#FFFFFF" stroke="#003865" stroke-width="1.2"/>
+<text x="894.0" y="175" fill="#003865" font-size="17" font-weight="600" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" text-anchor="middle">despachos</text>
+<text x="894.0" y="195" fill="#5F6B7A" font-size="13" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">Una fila por despacho</text>
+<rect x="794" y="264" width="200" height="68" rx="6" fill="#FFFFFF"/>
+<rect x="794" y="264" width="200" height="68" rx="6" fill="#FFFFFF" stroke="#003865" stroke-width="1.2"/>
+<text x="894.0" y="295" fill="#003865" font-size="17" font-weight="600" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" text-anchor="middle">facturas</text>
+<text x="894.0" y="315" fill="#5F6B7A" font-size="13" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">Una fila por factura</text>
+<line x1="40" y1="380" x2="1080" y2="380" stroke="#DBE3E9" stroke-width="1"/>
+<text x="40" y="414" fill="#5F6B7A" font-size="13" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif">LEYENDA</text>
+<path d="M150,410 H180" stroke="#5F6B7A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="190" y="415" fill="#1F2933" font-size="13" font-family="'Segoe UI', 'Selawik', sans-serif">Llave foránea (FK)</text>
+<rect x="400" y="401" width="30" height="18" rx="3" fill="#E5F5FB" stroke="#007AA6" stroke-width="1.2"/>
+<text x="440" y="415" fill="#1F2933" font-size="13" font-family="'Segoe UI', 'Selawik', sans-serif">Tabla puente entre dominios</text>
+</svg>
