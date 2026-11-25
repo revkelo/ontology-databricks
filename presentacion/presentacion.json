@@ -129,20 +129,6 @@
     },
     {
       "tipo": "imagen",
-      "titulo": "Cada fragmento aprendido muestra su origen y su dominio",
-      "ruta": "imgs/snippet_recorte.png",
-      "pie": "Fuente: Databricks (noviembre de 2026). Ejemplo de demostración, datos de ventas",
-      "titulo_panel": "Qué trae un fragmento",
-      "puntos": [
-        "**Descripción**: la regla de negocio en lenguaje claro.",
-        "**Fuente**: el activo y el autor de donde salió.",
-        "**Dominios**: el área de negocio a la que aplica.",
-        "**Origen**: dashboards, consultas SQL, Genie Agents y dbt."
-      ],
-      "notas": "Pantallazo oficial de Databricks de un Ontology snippet de tipo Business term, abierto desde el botón Genie Ontology que aparece bajo las respuestas de Genie One. Es un ejemplo de demostración sobre pipeline de ventas: define qué es un negocio abierto. Se recortó el grafo de relaciones de la parte inferior. Pedir a Kevin un pantallazo propio del workspace de Corona para reemplazarlo si lo tiene."
-    },
-    {
-      "tipo": "imagen",
       "titulo": "Los dominios ordenan los datos por función de negocio",
       "ruta": "imgs/dominios_recorte.png",
       "pie": "Fuente: Databricks (noviembre de 2026). Ejemplo de demostración",
