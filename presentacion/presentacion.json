@@ -197,16 +197,16 @@
     {
       "tipo": "imagen",
       "titulo": "Un asset entra a un dominio al recibir su etiqueta",
-      "notas": "Pasos de la página de dominios. Crear: botón Create domain arriba a la derecha en Discover; el modal pide un governed tag existente o nuevo, y un tag con barra no sirve para un dominio de primer nivel. Se pueden completar nombre visible, subtítulo, descripción y dueños. El dominio nace en borrador (ícono junto al título). Para publicarlo, Edit Sections y luego Publish; para que la tarjeta de un subdominio aparezca en el padre hay que republicar el padre. Agregar assets requiere permiso para aplicar el tag del dominio. Un asset con el tag Finanzas/Impuestos no recibe automáticamente Finanzas, pero sí aparece en la búsqueda y en la página del padre directo. Esta página no muestra SQL para asignar el tag; sí hay API REST (Beta) y Terraform para gestionar dominios. La captura muestra el modal Create domain con el ícono, el origen de la tag (New tag o una existente), Display name, Subtitle, Description y los contactos técnico y de negocio. Un asset puede estar en varios dominios y un subdominio también aparece en su padre directo.",
-      "ruta": "imgs/dominio_modal.png",
-      "pie": "Fuente: Databricks, documentación de dominios (modal Create domain), noviembre de 2026",
+      "notas": "Pasos de la página de dominios. Crear: botón Create domain arriba a la derecha en Discover; el modal pide un governed tag existente o nuevo, y un tag con barra no sirve para un dominio de primer nivel. Se pueden completar nombre visible, subtítulo, descripción y dueños. El dominio nace en borrador (ícono junto al título). Para publicarlo, Edit Sections y luego Publish; para que la tarjeta de un subdominio aparezca en el padre hay que republicar el padre. Agregar assets requiere permiso para aplicar el tag del dominio. Un asset con el tag Finanzas/Impuestos no recibe automáticamente Finanzas, pero sí aparece en la búsqueda y en la página del padre directo. Esta página no muestra SQL para asignar el tag; sí hay API REST (Beta) y Terraform para gestionar dominios. La captura muestra el modal Create domain con el ícono, el origen de la tag (New tag o una existente), Display name, Subtitle, Description y los contactos técnico y de negocio. Un asset puede estar en varios dominios y un subdominio también aparece en su padre directo. La captura de la diapositiva es propia: el modal Edit domain del dominio Finanzas del taller, que tiene los mismos campos que Create domain. En ámbar están los dos campos de contactos, que aceptan varios usuarios o grupos. Databricks no usa los términos data owner ni data steward: la equivalencia es la convención de Gobierno de Datos. Business Contacts es el data owner, la persona de negocio que responde por las definiciones y el uso de los datos del dominio. Technical Contacts es el data steward, que cuida la calidad, los metadatos y la documentación del día a día. Conviene usar grupos en lugar de personas para que el contacto no se pierda cuando alguien cambia de cargo. Los contactos dicen a quién acudir, pero no dan permisos: para gestionar el dominio se concede MANAGE DOMAIN, que se ve en la diapositiva siguiente. Herencia: etiquetar un catálogo o un esquema lleva al dominio todos sus assets.",
+      "ruta": "imgs/dominio_editar_contactos.png",
+      "pie": "Modal Edit domain del dominio Finanzas del taller. En ámbar, donde van el data owner y el data steward",
       "titulo_panel": "Cómo entra un asset",
       "puntos": [
         "**1. Governed tag**: debe existir con el nombre del dominio.",
         "**2. Create domain**: en Discover; queda en borrador.",
-        "**3. Add to Domain**: suma un asset a la vez, o se aplica la tag.",
+        "**3. Add to Domain**: uno a uno, o un catálogo o esquema entero.",
         "**4. Publish**: el dominio sale como filtro de búsqueda.",
-        "**5. Herencia**: etiquetar un catálogo o esquema lleva sus assets."
+        "**5. Contactos**: Business Contacts es el data owner; Technical Contacts, el data steward."
       ]
     },
     {
@@ -284,6 +284,21 @@
       "notas": "Campos de una Page según la documentación (Discover, Pages): Domain, Owner, Synonyms, Description, Page body, Related assets y Sources. Se crea desde Discover, Pages, Create page; también con Genie Code, que permite importar Pages en lote (Bulk import pages) desde archivos y conexiones. Hay API REST. Una Page es una definición gobernada y autoritativa de un concepto de negocio, como un término crítico, una entidad o una sigla. Advertencia de la documentación: no incluir datos personales, regulados ni sensibles en nombres, descripciones, sinónimos ni cuerpo. No hay cifrado con claves gestionadas por el cliente y los datos pueden replicarse globalmente."
     },
     {
+      "tipo": "imagen",
+      "titulo": "Al crear una Page se nombra a su data owner",
+      "ruta": "imgs/page_crear_owner.png",
+      "pie": "Editor de Pages (Create page) en el dominio Finanzas del taller. Correo difuminado",
+      "titulo_panel": "Qué se llena",
+      "puntos": [
+        "**Domain**: la Page queda en un dominio; aquí, Finanzas.",
+        "**Owner**: el data owner del término; por defecto, quien la crea.",
+        "**Synonyms y Description**: cómo Genie reconoce el término.",
+        "**Definition y Business use**: el cuerpo de la Page.",
+        "**Save as draft o Publish**: borrador o definición oficial."
+      ],
+      "notas": "Captura propia del editor de Pages al pulsar Create page dentro del dominio Finanzas del taller. El campo Domain viene puesto con el dominio desde el que se crea. El campo Owner trae por defecto a quien crea la Page (Me) y su desplegable permite buscar a otra persona; el correo está difuminado. En la convención de Gobierno de Datos, el Owner de una Page es el data owner del término: quien responde por la definición. El cuerpo viene con dos secciones de plantilla, Definition y Business use. Abajo están Related Assets y Sources para enlazar las tablas, metric views y documentos de origen. Save as draft guarda un borrador; Publish la vuelve la definición oficial que Genie prefiere y cita. En el dominio, el data owner va en Business Contacts y el data steward en Technical Contacts (diapositiva de dominios)."
+    },
+    {
       "tipo": "diagrama",
       "titulo": "Una Page pasa de borrador a definición oficial",
       "notas": "Según la documentación de Pages: un consumidor puede ver, comentar, sugerir cambios y crear borradores pero no publicar. El Page owner es dueño de su borrador. El Page manager (permiso MANAGE PAGES) edita, publica, despublica y borra. El curador (MANAGE DISCOVER o MANAGE DOMAIN) además certifica y depreca. Las sugerencias se agrupan en lotes que un manager o curador acepta o rechaza. Un Page publicado se prefiere sobre el conocimiento aprendido y se cita en la respuesta. Los Pages heredan el acceso del dominio. Advertencia de la documentación: no incluir datos personales ni sensibles en los Pages.",
@@ -340,31 +355,18 @@
       "notas": "Apertura del segundo bloque. Fuentes: docs.databricks.com/aws/en/uc-semantics/metric-views/ (páginas de crear, consultar y referencia YAML, octubre y noviembre de 2026)."
     },
     {
-      "tipo": "dos_columnas",
+      "tipo": "diagrama",
       "titulo": "Una metric view es un KPI definido una sola vez",
-      "izquierda": {
-        "etiqueta": "Qué es",
-        "titulo": "Un KPI reutilizable",
-        "puntos": [
-          "Un objeto de Unity Catalog definido en YAML",
-          "Define la métrica una sola vez",
-          "Separa las medidas de las dimensiones",
-          "Se consulta con la función MEASURE"
-        ],
-        "estilo": "info"
-      },
-      "derecha": {
-        "etiqueta": "Qué aporta",
-        "titulo": "Una sola definición",
-        "puntos": [
-          "El mismo cálculo en Genie, dashboards y BI",
-          "Se gobierna con privilegios estándar",
-          "Se puede certificar",
-          "Ejemplo: ventas netas por canal y por mes"
-        ],
-        "estilo": "exito"
-      },
-      "notas": "Según la documentación de Unity Catalog metric views, son la implementación central de Unity Catalog semantics: objetos SQL reutilizables que definen y gobiernan los KPIs de negocio, y se crean y gobiernan con privilegios estándar desde Catalog Explorer o SQL. Una medida es un cálculo agregado, como las ventas netas; una dimensión es un campo para agrupar, como el mes o el canal. En la sección 3 se ve cómo se define y se consulta."
+      "ruta": "diagramas/metric_view_definicion.svg",
+      "titulo_panel": "¿Qué es una metric view?",
+      "puntos": [
+        "**Objeto de Unity Catalog** definido en YAML.",
+        "**Medidas**: lo que se calcula, como las ventas netas.",
+        "**Dimensiones**: cómo se agrupa, por mes o por canal.",
+        "**Se consulta** con `MEASURE()`.",
+        "**Se gobierna y se certifica** como cualquier asset."
+      ],
+      "notas": "Según la documentación de Unity Catalog metric views, son la implementación central de Unity Catalog semantics: objetos SQL reutilizables que definen y gobiernan los KPIs de negocio, y se crean y gobiernan con privilegios estándar desde Catalog Explorer o SQL. Una medida es un cálculo agregado, como las ventas netas; una dimensión es un campo para agrupar, como el mes o el canal. En la sección 3 se ve cómo se define y se consulta. El diagrama usa la metric view del taller, mv_ventas, con sus dos medidas (Ventas netas y Margen) y sus dos dimensiones (Mes y Canal), tal como están en sql/01_metric_view_ventas.sql. La idea central: la métrica se define una vez y Genie, los dashboards AI/BI, las alertas y las herramientas BI obtienen la misma cifra, en lugar de que cada uno la recalcule a su manera."
     },
     {
       "tipo": "imagen",

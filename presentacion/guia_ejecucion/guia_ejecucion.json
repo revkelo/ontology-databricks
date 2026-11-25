@@ -181,7 +181,7 @@
     {"tipo": "numerada", "items": [
       "Entra a **Discover** y pulsa **Create domain**.",
       "En origen deja **New tag** y escribe el nombre de la tag.",
-      "Completa Display name, Subtitle, Description y los contactos. Pulsa **Create**.",
+      "Completa Display name, Subtitle, Description y los contactos (data owner y data steward, ver abajo). Pulsa **Create**.",
       "Dentro del dominio, pulsa **Add to Domain**, pestaña **Catalog**, y agrega el esquema completo.",
       "Pulsa **Edit Sections** y luego **Publish**."]},
     {"tipo": "imagen", "ruta": "imgs/dominio_modal.png", "ancho": 0.5, "pie": "Modal Create domain. Fuente: documentación de Databricks (dominios)."},
@@ -191,6 +191,15 @@
       ["`logistica`", "Logística", "Despachos", "`workspace.logistica`"],
       ["`finanzas`", "Finanzas", "Facturación", "`workspace.finanzas`"]],
       "nota": "Los subdominios son opcionales: dentro del dominio, Create subdomain con Create a tag. Hasta publicarlo, el dominio solo lo ve quien lo creó."},
+    {"tipo": "h3", "texto": "Data owner y data steward del dominio"},
+    {"tipo": "p", "texto": "Cada dominio tiene dos campos de contactos, al final del modal. Se llenan al crear el dominio o después, con **Edit domain**. Databricks no usa los términos data owner ni data steward: esta equivalencia es la convención de Gobierno de Datos."},
+    {"tipo": "lista", "items": [
+      "**Business Contacts = data owner**: la persona de negocio que responde por las definiciones y el uso de los datos del dominio.",
+      "**Technical Contacts = data steward**: quien cuida la calidad, los metadatos y la documentación del día a día.",
+      "**Varios por campo**: escribe el nombre y elige usuarios o grupos de Unity Catalog.",
+      "**Save and publish**: guarda el cambio y deja los contactos visibles en Discover."]},
+    {"tipo": "imagen", "ruta": "imgs/dominio_editar_contactos.png", "ancho": 0.6, "pie": "Modal Edit domain del dominio Finanzas del taller. En ámbar, los campos de contactos."},
+    {"tipo": "callout", "estilo": "info", "titulo": "Contactos no son permisos", "texto": "Los contactos dicen a quién acudir, pero no dan permisos sobre el dominio. Para gestionarlo se concede MANAGE DOMAIN aparte. Usa grupos en lugar de personas para que el contacto no se pierda cuando alguien cambia de cargo."},
     {"tipo": "h2", "texto": "9.2 Pages"},
     {"tipo": "p", "texto": "Son 14 Pages, una por término de negocio, listas en `docs/paginas/`. Cada archivo trae los campos de la Page: Domain, Synonyms, Description, la definición y los Related assets."},
     {"tipo": "numerada", "items": [
@@ -198,6 +207,8 @@
       "Elige el dominio y pega los campos y el cuerpo desde `docs/paginas/<término>.md`.",
       "Pulsa **Publish**.",
       "Alternativa para las catorce: en el panel de Genie Code del editor, **Bulk import pages**, adjuntando `docs/paginas/_todas_las_paginas.md`. Revisa cada borrador antes de publicar."]},
+    {"tipo": "p", "texto": "Al crear la Page, el campo **Owner** trae por defecto a quien la crea. Cámbialo por el **data owner** del término: la persona que responde por la definición. El campo **Domain** ya viene con el dominio desde el que creaste la Page."},
+    {"tipo": "imagen", "ruta": "imgs/page_crear_owner.png", "ancho": 0.85, "pie": "Editor de Pages (Create page) en el dominio Finanzas del taller. En ámbar, el campo Owner, que es el data owner. Correo difuminado."},
     {"tipo": "imagen", "ruta": "imgs/page_ejemplo_recorte.png", "ancho": 0.9, "pie": "Ejemplo oficial de una Page (término Estimates). Fuente: documentación de Databricks (Pages). El dueño está difuminado en el original."},
     {"tipo": "tabla", "columnas": ["Dominio", "Pages"], "anchos": [1, 4], "filas": [
       ["Comercial", "Cliente, Segmento, Pedido, Pedido cancelado, Canal de venta, Ventas netas y Margen"],
@@ -233,13 +244,15 @@
       ["Falla una metric view", "Sintaxis o permisos", "Copia el mensaje de error. Las de logística y finanzas no se han probado."],
       ["`DROP TABLE` falla con una metric view", "Una metric view se borra con `DROP VIEW`", "Usa `DROP VIEW IF EXISTS` o `DROP SCHEMA ... CASCADE`."],
       ["No aparece Create domain, Pages o Create wiki", "La función no está habilitada en Free Edition", "Salta ese paso y anótalo."],
-      ["GitHub responde 502 al subir cambios", "Caída temporal de GitHub", "Reintenta unos minutos después."]]},
+      ["GitHub responde 502 al subir cambios", "Caída temporal de GitHub", "Reintenta unos minutos después."],
+      ["Quieres repetir el taller desde cero", "Quedan tablas, metric views o dominios de una ejecución anterior", "Ejecuta `notebooks/99_reiniciar_taller.py` con `BORRAR` en el widget y haz la limpieza a mano de su última celda. Luego vuelve al paso 2."]]},
 
     {"tipo": "h1", "texto": "Anexo A. Mapa del repositorio"},
     {"tipo": "tabla", "columnas": ["Ruta", "Para qué sirve"], "anchos": [2, 3.5], "filas": [
       ["`sql/00` a `sql/04`", "Esquemas, tres metric views y certificación."],
       ["`notebooks/01_generar_datos.py`", "Crea las siete tablas con datos sintéticos."],
       ["`notebooks/02_aplicar_ontologia.py`", "Aplica descripciones, tags y llaves PK y FK."],
+      ["`notebooks/99_reiniciar_taller.py`", "Borra los cuatro esquemas para repetir el taller desde cero."],
       ["`ontology/ontologia.yml`", "Dominios, entidades, relaciones y métricas."],
       ["`ontology/glosario.yml`", "Los 14 términos de negocio (Pages)."],
       ["`genie/instrucciones_genie.md`", "Instrucciones, métricas, sinónimos y SQL de ejemplo para el agente."],

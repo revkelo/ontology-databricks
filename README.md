@@ -6,7 +6,7 @@ Unity Catalog: dominios y subdominios, glosario de negocio (Pages), metric views
 - `ontology/ontologia.yml`: dominios, subdominios, entidades, relaciones y métricas
 - `ontology/glosario.yml`: 14 términos de negocio, cada uno una Page de Discover
 - `sql/`: esquemas (00), tres metric views (01 a 03) y certificación (04)
-- `notebooks/`: datos sintéticos (01) y aplicación de la ontología a Unity Catalog (02)
+- `notebooks/`: datos sintéticos (01), aplicación de la ontología a Unity Catalog (02) y reinicio del taller (99), que borra todo para volver a cero
 - `genie/`: instrucciones del agente, preguntas de prueba y consultas de referencia con la respuesta correcta
 - `docs/guia_laboratorio.md`: paso a paso, comprobaciones y Discover (dominios, Pages, wikis y certificación)
 - `docs/paginas/` y `docs/wikis/`: contenido listo para pegar en Discover y Catalog Explorer (generado)

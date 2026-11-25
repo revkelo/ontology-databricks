@@ -27,6 +27,8 @@ Cada paso usa lo que creó el anterior; no los saltes.
 2. **Datos.** Notebook `notebooks/01_generar_datos.py` con Run all (Serverless). Crea 7 tablas.
    Verifica el reparto con la última consulta de `genie/consultas_referencia.sql`: ~80 % Cerrado, ~10 % Abierto, ~10 % Cancelado.
 3. **Ontología.** Notebook `notebooks/02_aplicar_ontologia.py` con Run all. Aplica comentarios, tags y llaves PK y FK.
+
+> **Volver a cero.** `notebooks/99_reiniciar_taller.py` borra los cuatro esquemas con todo su contenido (escribe `BORRAR` en el widget **confirmar** y Run all). Al final trae la lista de lo que se borra a mano: agente de Genie, Pages, dominios y governed tags.
    Detecta solo la ruta del YAML; si falla, haz Pull en el Git folder.
 4. **Ronda 1.** Crea un Genie Agent (menú lateral, Genie Agents, New, Select tables manually) con las 7 tablas de `workspace`,
    **sin metric views y sin instrucciones**. Haz las 10 preguntas de `genie/preguntas_prueba.md`, un chat nuevo por pregunta.

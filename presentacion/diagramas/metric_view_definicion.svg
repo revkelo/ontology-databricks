@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 444" width="740" height="444" role="img" aria-labelledby="mvd-title mvd-desc">
+<title id="mvd-title">Una metric view alimenta a todos los consumidores</title>
+<desc id="mvd-desc">La metric view mv_ventas, con medidas y dimensiones, entrega la misma cifra a Genie, dashboards AI/BI, alertas y herramientas BI.</desc>
+<defs>
+<marker id="arrow-accent" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 10 4, 0 8" fill="#007AA6"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+
+<!-- Nodo focal: la metric view -->
+<rect x="24" y="52" width="272" height="340" rx="10" fill="#E5F5FB" stroke="#007AA6" stroke-width="1.6"/>
+<text x="44" y="90" font-size="13" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" fill="#5F6B7A">METRIC VIEW · UNITY CATALOG</text>
+<text x="44" y="122" font-size="22" font-family="Consolas, 'Segoe UI', monospace" fill="#003865" font-weight="600">mv_ventas</text>
+<text x="44" y="146" font-size="14" font-family="'Segoe UI', 'Selawik', sans-serif" fill="#5F6B7A">Definida una vez, en YAML</text>
+<line x1="44" y1="166" x2="276" y2="166" stroke="#BFD9E6" stroke-width="1"/>
+
+<text x="44" y="196" font-size="13" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" fill="#007AA6">MEDIDAS · QUÉ SE CALCULA</text>
+<rect x="44" y="208" width="112" height="34" rx="17" fill="#FFFFFF" stroke="#007AA6" stroke-width="1.2"/>
+<text x="100" y="230" font-size="15" text-anchor="middle" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" font-weight="600" fill="#003865">Ventas netas</text>
+<rect x="166" y="208" width="84" height="34" rx="17" fill="#FFFFFF" stroke="#007AA6" stroke-width="1.2"/>
+<text x="208" y="230" font-size="15" text-anchor="middle" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" font-weight="600" fill="#003865">Margen</text>
+
+<text x="44" y="282" font-size="13" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" fill="#007AA6">DIMENSIONES · CÓMO SE AGRUPA</text>
+<rect x="44" y="294" width="72" height="34" rx="17" fill="#FFFFFF" stroke="#5F6B7A" stroke-width="1.2"/>
+<text x="80" y="316" font-size="15" text-anchor="middle" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" font-weight="600" fill="#003865">Mes</text>
+<rect x="126" y="294" width="80" height="34" rx="17" fill="#FFFFFF" stroke="#5F6B7A" stroke-width="1.2"/>
+<text x="166" y="316" font-size="15" text-anchor="middle" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" font-weight="600" fill="#003865">Canal</text>
+
+<text x="44" y="366" font-size="14" font-family="Consolas, 'Segoe UI', monospace" fill="#1F2933">MEASURE(`Ventas netas`)</text>
+
+<!-- Bus de salida -->
+<line x1="296" y1="222" x2="376" y2="222" stroke="#007AA6" stroke-width="1.6"/>
+<line x1="376" y1="66" x2="376" y2="378" stroke="#007AA6" stroke-width="1.6"/>
+<text x="336" y="212" font-size="13" text-anchor="middle" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" fill="#007AA6">misma cifra</text>
+
+<line x1="376" y1="66" x2="450" y2="66" stroke="#007AA6" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<line x1="376" y1="170" x2="450" y2="170" stroke="#007AA6" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<line x1="376" y1="274" x2="450" y2="274" stroke="#007AA6" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<line x1="376" y1="378" x2="450" y2="378" stroke="#007AA6" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+
+<!-- Consumidores -->
+<rect x="452" y="30" width="264" height="72" rx="8" fill="#FFFFFF" stroke="#003865" stroke-width="1.2"/>
+<text x="472" y="60" font-size="17" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" font-weight="600" fill="#003865">Genie</text>
+<text x="472" y="84" font-size="14" font-family="'Segoe UI', 'Selawik', sans-serif" fill="#5F6B7A">Responde con la misma definición</text>
+
+<rect x="452" y="134" width="264" height="72" rx="8" fill="#FFFFFF" stroke="#003865" stroke-width="1.2"/>
+<text x="472" y="164" font-size="17" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" font-weight="600" fill="#003865">Dashboards AI/BI</text>
+<text x="472" y="188" font-size="14" font-family="'Segoe UI', 'Selawik', sans-serif" fill="#5F6B7A">Usan la medida sin reescribirla</text>
+
+<rect x="452" y="238" width="264" height="72" rx="8" fill="#FFFFFF" stroke="#003865" stroke-width="1.2"/>
+<text x="472" y="268" font-size="17" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" font-weight="600" fill="#003865">Alertas</text>
+<text x="472" y="292" font-size="14" font-family="'Segoe UI', 'Selawik', sans-serif" fill="#5F6B7A">Vigilan la métrica que ve el negocio</text>
+
+<rect x="452" y="342" width="264" height="72" rx="8" fill="#FFFFFF" stroke="#003865" stroke-width="1.2"/>
+<text x="472" y="372" font-size="17" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" font-weight="600" fill="#003865">Herramientas BI</text>
+<text x="472" y="396" font-size="14" font-family="'Segoe UI', 'Selawik', sans-serif" fill="#5F6B7A">Power BI, Tableau y Excel</text>
+</svg>
