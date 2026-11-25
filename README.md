@@ -1,9 +1,12 @@
 # ontology-databricks
 
-Ontología de datos sobre Databricks (Unity Catalog).
+Laboratorio para probar cómo una **ontología por dominios y subdominios** mejora las respuestas de
+**Databricks AI/BI Genie** sobre Unity Catalog.
 
-## Estructura
+- `ontology/ontologia.yml`: ontología (dominios, subdominios, entidades, relaciones, métricas, sinónimos)
+- `sql/`: catálogo y esquemas por dominio
+- `notebooks/`: datos sintéticos (01) y aplicación de la ontología a Unity Catalog (02)
+- `genie/`: instrucciones para el espacio Genie y banco de preguntas de prueba
+- `docs/guia_laboratorio.md`: paso a paso
 
-- `ontology/`: definiciones de la ontología (entidades, relaciones, propiedades)
-- `notebooks/`: notebooks de Databricks para construir y consultar la ontología
-- `docs/`: documentación
+Empieza por [docs/guia_laboratorio.md](docs/guia_laboratorio.md).
