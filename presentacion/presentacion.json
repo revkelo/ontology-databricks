@@ -233,6 +233,105 @@
       "notas": "Esta sección desglosa cada pieza de Unity Catalog semantics. Orden: primero qué assets admite cada pieza, luego dominios y Discover, después Pages y wikis, y al final la certificación. Las metric views se explican en la sección siguiente. Fuentes: páginas de uc-semantics en docs.databricks.com, leídas el 25 de noviembre de 2026."
     },
     {
+      "tipo": "texto",
+      "titulo": "Un asset es cualquier objeto que se descubre y se gobierna",
+      "puntos": [
+        "**Datos**: tablas, vistas y metric views.",
+        "**Análisis**: dashboards, consultas y notebooks.",
+        "**Agentes**: los Genie Agents.",
+        "**Contenedores**: catálogos y esquemas, que pasan su dominio a lo que contienen.",
+        "**Conocimiento**: las Pages se organizan por dominio, pero no son assets de datos."
+      ],
+      "destacado": {
+        "icono": "datos",
+        "titulo": "¿Qué es un asset?",
+        "texto": "Un objeto de datos o de análisis que se puede descubrir, gobernar y usar en las respuestas de Genie.",
+        "estilo": "info"
+      },
+      "notas": "Databricks usa la expresión data assets en su documentación pero no la define de forma formal ni da una lista cerrada. Esta es una definición de trabajo. La página Discover habla de tablas, dashboards, consultas, notebooks y Genie Agents, y la de dominios menciona catálogos, esquemas, tablas, dashboards, Genie Agents y metric views. Las Pages pertenecen a un dominio pero la documentación las trata como definiciones de conceptos, no como assets de datos. Un asset puede llevar dominio, certificación y, si es una tabla, vista o metric view, un wiki. La matriz de la diapositiva siguiente a las definiciones muestra qué aplica a cada tipo."
+    },
+    {
+      "tipo": "dos_columnas",
+      "titulo": "Una metric view es un KPI definido una sola vez",
+      "izquierda": {
+        "etiqueta": "Qué es",
+        "titulo": "Un KPI reutilizable",
+        "puntos": [
+          "Un objeto de Unity Catalog definido en YAML",
+          "Define la métrica una sola vez",
+          "Separa las medidas de las dimensiones",
+          "Se consulta con la función MEASURE"
+        ],
+        "estilo": "info"
+      },
+      "derecha": {
+        "etiqueta": "Qué aporta",
+        "titulo": "Una sola definición",
+        "puntos": [
+          "El mismo cálculo en Genie, dashboards y BI",
+          "Se gobierna con privilegios estándar",
+          "Se puede certificar",
+          "Ejemplo: ventas netas por canal y por mes"
+        ],
+        "estilo": "exito"
+      },
+      "notas": "Según la documentación de Unity Catalog metric views, son la implementación central de Unity Catalog semantics: objetos SQL reutilizables que definen y gobiernan los KPIs de negocio, y se crean y gobiernan con privilegios estándar desde Catalog Explorer o SQL. Una medida es un cálculo agregado, como las ventas netas; una dimensión es un campo para agrupar, como el mes o el canal. En la sección 3 se ve cómo se define y se consulta."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Una Page es la definición oficial de un concepto de negocio",
+      "puntos": [
+        "**Define** un término crítico, una entidad o una sigla.",
+        "**Tiene dueño** y pertenece a un dominio.",
+        "**Genie la prefiere** sobre lo que aprende y la cita en la respuesta.",
+        "**Se gobierna** con borrador, publicación y certificación."
+      ],
+      "destacado": {
+        "icono": "documento",
+        "titulo": "¿Qué es una Page?",
+        "texto": "La definición oficial y gobernada de un concepto de negocio, que las personas y Genie usan como fuente autoritativa.",
+        "estilo": "info"
+      },
+      "notas": "La documentación define una Page como una definición gobernada y autoritativa de un concepto de negocio, como un término crítico, una entidad o una sigla. Cuando una pregunta usa ese concepto, Genie One prioriza la definición de la Page sobre el conocimiento aprendido y la cita. Las Pages heredan el acceso del dominio o subdominio al que pertenecen. Los campos, los roles y el flujo de publicación se ven más adelante en esta sección."
+    },
+    {
+      "tipo": "tarjetas",
+      "titulo": "Seis términos más que conviene tener claros",
+      "items": [
+        {
+          "titulo": "Dominio",
+          "texto": "Agrupación de assets por área de negocio, como comercial o finanzas.",
+          "icono": "jerarquia"
+        },
+        {
+          "titulo": "Wiki",
+          "texto": "Documentación de una tabla dentro de Catalog Explorer. Está en Beta.",
+          "icono": "libro"
+        },
+        {
+          "titulo": "Certificación",
+          "texto": "Marca que indica si un asset es confiable (Certified) o está obsoleto (Deprecated).",
+          "icono": "check"
+        },
+        {
+          "titulo": "Governed tag",
+          "texto": "Etiqueta con permisos propios. Los dominios y la certificación se construyen sobre ellas.",
+          "icono": "llave"
+        },
+        {
+          "titulo": "Fragmento",
+          "texto": "Pieza de contexto de negocio que Genie extrae solo de tus assets, también llamada snippet.",
+          "icono": "idea"
+        },
+        {
+          "titulo": "OntoRank",
+          "texto": "Algoritmo que ordena el conocimiento por autoridad, relevancia y permisos.",
+          "icono": "objetivo"
+        }
+      ],
+      "notas": "Glosario rápido. Dominio y governed tag: según la página de dominios, un dominio se construye sobre un governed tag. Certificación: usa la etiqueta de sistema system.certification_status con los valores certified y deprecated. Wiki: documenta una tabla, está en Beta. Fragmento: la documentación los llama snippets y los describe como piezas de contexto que Genie extrae y mantiene. OntoRank: según el blog del anuncio de disponibilidad general (11 de noviembre de 2026), pondera la autoridad de la fuente, la certificación, la experiencia de las personas, la popularidad y la recencia. Cada término se explica con detalle en las diapositivas siguientes."
+    },
+    {
       "tipo": "diagrama",
       "titulo": "Cada pieza aplica a distintos tipos de assets",
       "notas": "Databricks no define asset de forma formal ni da una lista cerrada: es un término paraguas de Discover y Catalog Explorer. La matriz sale de tres páginas. Dominios (actualizada el 20 de noviembre de 2026): el selector de assets muestra tablas y metric views en la pestaña Catalog, y dashboards y Genie Agents en la pestaña Workspace; las Pages pertenecen a exactamente un dominio. Certificación (17 de noviembre de 2026): 13 tipos soportados, que son catálogos, esquemas, tablas, vistas, metric views, volúmenes, funciones, modelos registrados, dashboards, Genie Agents, Databricks Apps, notebooks y Pages. Wikis (13 de noviembre de 2026, Beta): tablas gestionadas, externas, foráneas y streaming, vistas, vistas materializadas y metric views; no columnas, esquemas ni catálogos. Donde dice Sin dato, la página de dominios no menciona vistas ni notebooks, pero tampoco los excluye.",
