@@ -128,6 +128,53 @@
       "notas": "Según la documentación, el conocimiento aprendido es un mapa de fragmentos (snippets) que Genie extrae y mantiene a partir de metric views, dashboards, consultas SQL, Genie Agents y herramientas externas como dbt. Cada fragmento tiene una puntuación de autoridad. Si hay conflicto, el conocimiento modelado, los activos certificados y los Genie Agents curados suelen prevalecer; si Genie no puede resolverlo, puede pedir una aclaración."
     },
     {
+      "tipo": "imagen",
+      "titulo": "Los dominios ordenan los datos por función de negocio",
+      "ruta": "imgs/dominios_recorte.png",
+      "pie": "Fuente: Databricks (noviembre de 2026). Ejemplo de demostración",
+      "titulo_panel": "Para qué sirven",
+      "puntos": [
+        "**Agrupan activos y subdominios** por finalidad de negocio.",
+        "**Genie elige la definición** del dominio correcto.",
+        "**Cada área mantiene lo suyo**: Finanzas, Marketing, Ventas.",
+        "**Se exploran en Discover**."
+      ],
+      "notas": "Pantallazo oficial de la página de Domains en Discover. Los dominios permiten que, cuando un mismo término significa cosas distintas según el área, Genie use la definición del dominio adecuado. La gestión se puede delegar: por ejemplo, Finanzas mantiene sus definiciones y Marketing las suyas. En el taller usamos cuatro dominios: comercial, producto, logística y finanzas."
+    },
+    {
+      "tipo": "diagrama",
+      "titulo": "Una Page pasa de borrador a definición oficial",
+      "notas": "Según la documentación de Pages: un consumidor puede ver, comentar, sugerir cambios y crear borradores pero no publicar. El Page owner es dueño de su borrador. El Page manager (permiso MANAGE PAGES) edita, publica, despublica y borra. El curador (MANAGE DISCOVER o MANAGE DOMAIN) además certifica y depreca. Las sugerencias se agrupan en lotes que un manager o curador acepta o rechaza. Un Page publicado se prefiere sobre el conocimiento aprendido y se cita en la respuesta. Los Pages heredan el acceso del dominio. Advertencia de la documentación: no incluir datos personales ni sensibles en los Pages.",
+      "ruta": "diagramas/flujo_page.svg"
+    },
+    {
+      "tipo": "kpis",
+      "titulo": "Databricks reporta 91% de acierto con Genie Ontology",
+      "items": [
+        {
+          "valor": "91%",
+          "texto": "Acierto de Genie con ontología en la prueba",
+          "icono": "objetivo"
+        },
+        {
+          "valor": "45% y 58%",
+          "texto": "Acierto de otros dos agentes en la misma prueba",
+          "icono": "robot"
+        },
+        {
+          "valor": "100 s",
+          "texto": "Tiempo medio por tarea de Genie",
+          "icono": "tiempo"
+        }
+      ],
+      "conclusion": {
+        "titulo": "Cuidado:",
+        "texto": "Es una prueba del proveedor, con datos ficticios de una energética del Reino Unido. Úsala como referencia, no como garantía.",
+        "estilo": "alerta"
+      },
+      "notas": "Fuente: blog Announcing GA of Genie Ontology, 11 de noviembre de 2026. Benchmark con Turing: plataforma Databricks simulada de un proveedor energético ficticio del Reino Unido, cada agente respondió cinco veces por tarea y la rúbrica se definió antes. Genie: 91% de acierto, 100 s y 432 mil tokens por ejecución. Agente A: 45%, 435 s y 889 mil tokens. Agente B: 58%, 307 s y 1,05 millones de tokens. El blog afirma 1,6 veces la tasa del agente más fuerte, menos de la mitad de tokens y entre 3 y 4 veces más rápido. No está verificado de forma independiente."
+    },
+    {
       "tipo": "tarjetas",
       "titulo": "Seis capas llevan Genie Ontology a producción",
       "items": [
@@ -234,24 +281,47 @@
       "notas": "La documentación define una Page como una definición gobernada y autoritativa de un concepto de negocio, como un término crítico, una entidad o una sigla. Cuando una pregunta usa ese concepto, Genie One prioriza la definición de la Page sobre el conocimiento aprendido y la cita. Las Pages heredan el acceso del dominio o subdominio al que pertenecen. Los campos, los roles y el flujo de publicación se ven más adelante en esta sección."
     },
     {
+      "tipo": "tarjetas",
+      "titulo": "Seis términos más que conviene tener claros",
+      "items": [
+        {
+          "titulo": "Dominio",
+          "texto": "Agrupación de assets por área de negocio, como comercial o finanzas.",
+          "icono": "jerarquia"
+        },
+        {
+          "titulo": "Wiki",
+          "texto": "Documentación de una tabla dentro de Catalog Explorer. Está en Beta.",
+          "icono": "libro"
+        },
+        {
+          "titulo": "Certificación",
+          "texto": "Marca que indica si un asset es confiable (Certified) o está obsoleto (Deprecated).",
+          "icono": "check"
+        },
+        {
+          "titulo": "Governed tag",
+          "texto": "Etiqueta con permisos propios. Los dominios y la certificación se construyen sobre ellas.",
+          "icono": "llave"
+        },
+        {
+          "titulo": "Fragmento",
+          "texto": "Pieza de contexto de negocio que Genie extrae solo de tus assets, también llamada snippet.",
+          "icono": "idea"
+        },
+        {
+          "titulo": "OntoRank",
+          "texto": "Algoritmo que ordena el conocimiento por autoridad, relevancia y permisos.",
+          "icono": "objetivo"
+        }
+      ],
+      "notas": "Glosario rápido. Dominio y governed tag: según la página de dominios, un dominio se construye sobre un governed tag. Certificación: usa la etiqueta de sistema system.certification_status con los valores certified y deprecated. Wiki: documenta una tabla, está en Beta. Fragmento: la documentación los llama snippets y los describe como piezas de contexto que Genie extrae y mantiene. OntoRank: según el blog del anuncio de disponibilidad general (11 de noviembre de 2026), pondera la autoridad de la fuente, la certificación, la experiencia de las personas, la popularidad y la recencia. Cada término se explica con detalle en las diapositivas siguientes."
+    },
+    {
       "tipo": "diagrama",
       "titulo": "Cada pieza aplica a distintos tipos de assets",
       "notas": "Databricks no define asset de forma formal ni da una lista cerrada: es un término paraguas de Discover y Catalog Explorer. La matriz sale de tres páginas. Dominios (actualizada el 20 de noviembre de 2026): el selector de assets muestra tablas y metric views en la pestaña Catalog, y dashboards y Genie Agents en la pestaña Workspace; las Pages pertenecen a exactamente un dominio. Certificación (17 de noviembre de 2026): 13 tipos soportados, que son catálogos, esquemas, tablas, vistas, metric views, volúmenes, funciones, modelos registrados, dashboards, Genie Agents, Databricks Apps, notebooks y Pages. Wikis (13 de noviembre de 2026, Beta): tablas gestionadas, externas, foráneas y streaming, vistas, vistas materializadas y metric views; no columnas, esquemas ni catálogos. Donde dice Sin dato, la página de dominios no menciona vistas ni notebooks, pero tampoco los excluye.",
       "ruta": "diagramas/matriz_assets.svg"
-    },
-    {
-      "tipo": "imagen",
-      "titulo": "Los dominios ordenan los datos por función de negocio",
-      "ruta": "imgs/dominios_recorte.png",
-      "pie": "Fuente: Databricks (noviembre de 2026). Ejemplo de demostración",
-      "titulo_panel": "Para qué sirven",
-      "puntos": [
-        "**Agrupan activos y subdominios** por finalidad de negocio.",
-        "**Genie elige la definición** del dominio correcto.",
-        "**Cada área mantiene lo suyo**: Finanzas, Marketing, Ventas.",
-        "**Se exploran en Discover**."
-      ],
-      "notas": "Pantallazo oficial de la página de Domains en Discover. Los dominios permiten que, cuando un mismo término significa cosas distintas según el área, Genie use la definición del dominio adecuado. La gestión se puede delegar: por ejemplo, Finanzas mantiene sus definiciones y Marketing las suyas. En el taller usamos cuatro dominios: comercial, producto, logística y finanzas."
     },
     {
       "tipo": "diagrama",
@@ -343,6 +413,43 @@
     },
     {
       "tipo": "tarjetas",
+      "titulo": "Discover es la puerta de entrada para encontrar datos",
+      "items": [
+        {
+          "titulo": "Por dominio",
+          "texto": "Tarjetas de dominio y de subdominio, hasta cinco niveles de profundidad.",
+          "icono": "jerarquia"
+        },
+        {
+          "titulo": "Recomendados",
+          "texto": "Genie propone dominios y assets; un curador los revisa y los publica.",
+          "icono": "robot"
+        },
+        {
+          "titulo": "Por tipo de asset",
+          "texto": "Secciones de tablas, dashboards y Genie Agents, con certificados y sugeridos por IA.",
+          "icono": "tabla"
+        },
+        {
+          "titulo": "Pages (Beta)",
+          "texto": "Sección propia y también dentro de cada dominio, con filtro y búsqueda.",
+          "icono": "documento"
+        },
+        {
+          "titulo": "Búsqueda",
+          "texto": "Filtro **Domain**: incluye los assets heredados del catálogo o del esquema.",
+          "icono": "buscar"
+        },
+        {
+          "titulo": "Alcance (Beta)",
+          "texto": "Workspace actual, o todos los workspaces a los que el usuario tiene acceso.",
+          "icono": "nube"
+        }
+      ],
+      "notas": "Página Discover (actualizada el 12 de noviembre de 2026): es una experiencia curada para descubrir assets e insights sin conocer la jerarquía del catálogo. Tres personas: curators (crean dominios, asignan assets, personalizan páginas y certifican Pages), Page managers y consumers. Dashboards y Genie Agents solo aparecen a usuarios con el entitlement Consumer access o Databricks SQL access. En workspaces con perfil de seguridad de cumplimiento la página Discover viene deshabilitada por defecto y un administrador debe habilitarla en las vistas previas. Si usas Free Edition, confirma qué secciones ves."
+    },
+    {
+      "tipo": "tarjetas",
       "titulo": "Una Page se compone de seis campos",
       "items": [
         {
@@ -379,10 +486,103 @@
       "notas": "Campos de una Page según la documentación (Discover, Pages): Domain, Owner, Synonyms, Description, Page body, Related assets y Sources. Se crea desde Discover, Pages, Create page; también con Genie Code, que permite importar Pages en lote (Bulk import pages) desde archivos y conexiones. Hay API REST. Una Page es una definición gobernada y autoritativa de un concepto de negocio, como un término crítico, una entidad o una sigla. Advertencia de la documentación: no incluir datos personales, regulados ni sensibles en nombres, descripciones, sinónimos ni cuerpo. No hay cifrado con claves gestionadas por el cliente y los datos pueden replicarse globalmente."
     },
     {
-      "tipo": "diagrama",
-      "titulo": "Una Page pasa de borrador a definición oficial",
-      "notas": "Según la documentación de Pages: un consumidor puede ver, comentar, sugerir cambios y crear borradores pero no publicar. El Page owner es dueño de su borrador. El Page manager (permiso MANAGE PAGES) edita, publica, despublica y borra. El curador (MANAGE DISCOVER o MANAGE DOMAIN) además certifica y depreca. Las sugerencias se agrupan en lotes que un manager o curador acepta o rechaza. Un Page publicado se prefiere sobre el conocimiento aprendido y se cita en la respuesta. Los Pages heredan el acceso del dominio. Advertencia de la documentación: no incluir datos personales ni sensibles en los Pages.",
-      "ruta": "diagramas/flujo_page.svg"
+      "tipo": "tarjetas",
+      "titulo": "Cuatro roles reparten quién propone, publica y certifica",
+      "items": [
+        {
+          "titulo": "Consumer",
+          "texto": "Ve, comenta, sugiere cambios y crea borradores, pero no puede publicar.",
+          "icono": "persona"
+        },
+        {
+          "titulo": "Page owner",
+          "texto": "Es dueño de su borrador, que solo aparece en sus propias conversaciones con Genie.",
+          "icono": "documento"
+        },
+        {
+          "titulo": "Page manager",
+          "texto": "Edita, publica, despublica y borra Pages. Requiere el permiso MANAGE PAGES.",
+          "icono": "check"
+        },
+        {
+          "titulo": "Curator",
+          "texto": "Gestiona Pages y además certifica o depreca. Requiere MANAGE DISCOVER o MANAGE DOMAIN.",
+          "icono": "politica"
+        }
+      ],
+      "notas": "Roles de la página de Pages. Los Pages heredan el acceso del dominio o subdominio: no se conceden permisos sobre una Page directamente. Por defecto, MANAGE PAGES lo tienen todos los usuarios de la cuenta en cada dominio, un dato importante para el gobierno: conviene revisarlo. Las sugerencias de cambio se agrupan en lotes y un Page manager o curador acepta o rechaza el lote completo. Los cambios quedan en la tabla de sistema system.access.audit, servicio pages."
+    },
+    {
+      "tipo": "dos_columnas",
+      "titulo": "Una Page define un concepto y un wiki documenta una tabla",
+      "izquierda": {
+        "etiqueta": "Page",
+        "titulo": "Un concepto de negocio",
+        "puntos": [
+          "Define un término, una entidad o una sigla",
+          "Puede abarcar muchos assets",
+          "Pertenece a un dominio",
+          "Genie la cita en su respuesta"
+        ],
+        "estilo": "info"
+      },
+      "derecha": {
+        "etiqueta": "Wiki (Beta)",
+        "titulo": "El contexto de una tabla",
+        "puntos": [
+          "Documenta el significado y las fuentes de una tabla",
+          "Vive en Catalog Explorer",
+          "Hereda los privilegios de la tabla",
+          "Su campo Sources puede enlazar Pages"
+        ],
+        "estilo": "neutro"
+      },
+      "notas": "La página de wikis lo dice así: un wiki documenta una tabla, una Page define un concepto de negocio que puede abarcar muchos assets. Usa un wiki para el contexto de una tabla concreta y una Page para una definición compartida. Los wikis están en Beta y los administra el administrador de cuenta desde la página Previews."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Ejemplo: la Page Ventas netas del taller",
+      "puntos": [
+        "**Domain**: comercial.",
+        "**Synonyms**: ventas, ingresos.",
+        "**Description**: ingresos de los pedidos que no están cancelados.",
+        "**Page body**: suma de cantidad por precio unitario, sin pedidos cancelados.",
+        "**Related assets**: `mv_ventas`, `pedidos` y `pedido_detalle`."
+      ],
+      "destacado": {
+        "icono": "idea",
+        "titulo": "Ejemplo de diseño",
+        "texto": "Esta Page no se ha creado en ningún workspace. Es la que se propone crear en el taller.",
+        "estilo": "alerta"
+      },
+      "notas": "Ilustra cómo se llenarían los campos de una Page con la métrica del taller. La definición coincide con la metric view mv_ventas y con las instrucciones de Genie del repositorio. Cuando exista la Page, Genie la preferirá sobre el conocimiento aprendido y la citará. Verificar antes si el workspace de Free Edition tiene habilitadas las Pages."
+    },
+    {
+      "tipo": "tarjetas",
+      "titulo": "Un wiki documenta una tabla y está en Beta",
+      "items": [
+        {
+          "titulo": "Contenido",
+          "texto": "Una Description de una línea, un Page body con texto enriquecido y enlaces en Sources.",
+          "icono": "libro"
+        },
+        {
+          "titulo": "Cómo se crea",
+          "texto": "En la pestaña Overview de la tabla: **Create wiki**, y luego Save as draft o Publish.",
+          "icono": "config"
+        },
+        {
+          "titulo": "Colaboración",
+          "texto": "Quien ve la tabla puede comentar, sugerir cambios y reaccionar con votos.",
+          "icono": "conversacion"
+        },
+        {
+          "titulo": "Permisos",
+          "texto": "Crear y publicar requiere MANAGE o ser dueño de la tabla. El wiki no es un securable.",
+          "icono": "candado"
+        }
+      ],
+      "notas": "Página de wikis (actualizada el 13 de noviembre de 2026). Un wiki no reemplaza el comentario de la tabla: al crearlo, el comentario existente rellena el cuerpo, y después son independientes; COMMENT ON TABLE sigue funcionando. Ver un wiki publicado requiere SELECT, BROWSE, READ_METADATA o MANAGE sobre la tabla; ver borradores requiere READ_METADATA, MANAGE o ser dueño. Funciona en tablas gestionadas, externas, foráneas y streaming, vistas, vistas materializadas y metric views. No está disponible en recursos compartidos por OpenSharing ni en GovCloud. Se puede redactar con Genie Code y hay API REST. Advertencia: no incluir datos personales; sin claves gestionadas por el cliente."
     },
     {
       "tipo": "dos_columnas",
@@ -463,6 +663,33 @@
       "notas": "Apertura del segundo bloque. Fuentes: docs.databricks.com/aws/en/uc-semantics/metric-views/ (páginas de crear, consultar y referencia YAML, octubre y noviembre de 2026)."
     },
     {
+      "tipo": "dos_columnas",
+      "titulo": "Una metric view define la métrica una sola vez",
+      "izquierda": {
+        "etiqueta": "Vista normal",
+        "titulo": "Agregación fija",
+        "puntos": [
+          "Fija la agregación al crearla",
+          "Otra agrupación exige otra vista",
+          "Cada área puede calcular distinto",
+          "El cálculo queda repartido en muchas consultas"
+        ],
+        "estilo": "riesgo"
+      },
+      "derecha": {
+        "etiqueta": "Metric view",
+        "titulo": "Medida reutilizable",
+        "puntos": [
+          "Separa la medida de las dimensiones",
+          "Se agrupa por cualquier dimensión",
+          "Un cálculo para Genie, dashboards y BI",
+          "Es un objeto de Unity Catalog con permisos"
+        ],
+        "estilo": "exito"
+      },
+      "notas": "Según la documentación, una vista estándar fija las agregaciones y agrupaciones al crearse. Una metric view define la medida una vez (por ejemplo ingresos entre clientes distintos) y quien consulta agrupa por cualquier campo disponible; el motor genera el cálculo correcto en tiempo de consulta. Las metric views son la implementación central de Unity Catalog semantics."
+    },
+    {
       "tipo": "tarjetas",
       "titulo": "Una metric view se arma con seis bloques",
       "items": [
@@ -500,6 +727,33 @@
       "notas": "Estructura de la especificación YAML versión 1.1: version, comment, source, parameters (opcional), filter, joins, fields o dimensions, measures y materialization. Cada dimensión o medida lleva name y expr, y opcionalmente comment, display_name, format y synonyms (hasta 10). Los metadatos para agentes requieren spec 1.1 y DBR 17.3 o superior. La documentación acepta dimensions como sinónimo de fields; el editor de Catalog Explorer genera dimensions."
     },
     {
+      "tipo": "tarjetas",
+      "titulo": "Los metadatos de agente le enseñan a Genie el negocio",
+      "items": [
+        {
+          "titulo": "display_name",
+          "texto": "Etiqueta legible que reemplaza el nombre técnico en los dashboards. Hasta 255 caracteres.",
+          "icono": "libro"
+        },
+        {
+          "titulo": "synonyms",
+          "texto": "Hasta 10 nombres alternativos por campo o medida. Genie los importa automáticamente.",
+          "icono": "conversacion"
+        },
+        {
+          "titulo": "format",
+          "texto": "Cómo se muestra el valor: número, moneda, porcentaje, bytes, fecha o fecha y hora.",
+          "icono": "tabla"
+        },
+        {
+          "titulo": "Requisitos",
+          "texto": "Spec 1.1 y DBR 17.3 o superior. Los comentarios con # se pierden al guardar el YAML.",
+          "icono": "alerta"
+        }
+      ],
+      "notas": "Página agent-metadata (actualizada el 9 de octubre de 2026). Los metadatos viven en el YAML de la metric view y se aplican a campos y medidas. La documentación dice que display_name y format se propagan a los dashboards AI/BI, y que Genie importa los sinónimos automáticamente; solo los sinónimos se documentan como mejora directa para Genie. Ejemplos de la página: order time y date of order para order_date, y revenue y total sales para total_revenue. El archivo sql/01_metric_view_ventas.sql del repositorio ya incluye los sinónimos ventas, ingresos, utilidad y rentabilidad."
+    },
+    {
       "tipo": "diagrama",
       "titulo": "Así se define la métrica de ventas del taller",
       "ruta": "diagramas/metric_view_yaml.svg",
@@ -523,6 +777,51 @@
         "**Sin SELECT ***: hay que nombrar las medidas."
       ],
       "notas": "Patrón de la documentación de consulta de metric views (9 de noviembre de 2026): las medidas solo se evalúan con MEASURE() y no se puede usar SELECT * sobre una metric view. Las dimensiones con espacios en el nombre se escriben con comillas invertidas. Para ver la definición guardada: DESCRIBE TABLE EXTENDED workspace.comercial.mv_ventas AS JSON."
+    },
+    {
+      "tipo": "tarjetas",
+      "titulo": "La misma métrica llega a Genie, dashboards y alertas",
+      "items": [
+        {
+          "titulo": "Genie",
+          "texto": "Responde preguntas de negocio con la definición certificada.",
+          "icono": "robot"
+        },
+        {
+          "titulo": "Dashboards AI/BI",
+          "texto": "Aplican MEASURE solos y muestran sinónimos y formato.",
+          "icono": "grafico"
+        },
+        {
+          "titulo": "Alertas",
+          "texto": "Avisan sobre la misma métrica que ve el negocio.",
+          "icono": "alerta"
+        },
+        {
+          "titulo": "Herramientas BI",
+          "texto": "Tableau, Sigma, Power BI y Excel, según la conexión.",
+          "icono": "herramientas"
+        }
+      ],
+      "notas": "La documentación lista como consumidores: Genie Agents, dashboards AI/BI, alertas, query profile, JDBC y ODBC, Tableau, Sigma, Power BI (modelos semánticos en vista previa privada o SQL personalizado), Excel y Google Sheets. Genie Code es otra cosa: un asistente que genera o edita el YAML en lenguaje natural desde el editor de metric views."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Antes de crear una metric view, revisa requisitos y límites",
+      "puntos": [
+        "**Cómputo**: SQL warehouse o compute con DBR 17.3 o superior.",
+        "**Permisos**: SELECT en la fuente, CREATE TABLE y USE SCHEMA.",
+        "**Sin SELECT ***: cada medida va con `MEASURE()`.",
+        "**Sin join directo**: para unirla, envuélvela en un CTE.",
+        "**Sin identidad del usuario**: no admite `current_user()`."
+      ],
+      "notas": "Requisitos de la documentación de crear metric views: SELECT sobre la fuente, CREATE TABLE y USE SCHEMA en el esquema, USE CATALOG, y CAN USE sobre un SQL warehouse o compute con DBR 17.3 o superior. Hitos de runtime: la spec 1.1 y los metadatos de agente piden 17.3; one_to_many pide 18.1; parameters pide 18.2. Para materializar la fuente no puede tener seguridad por fila, máscaras de columna ni políticas ABAC. Los filtros, campos y medidas no pueden usar expresiones que dependan de quien invoca, como current_user() o is_member().",
+      "destacado": {
+        "icono": "candado",
+        "titulo": "Un objeto más de Unity Catalog",
+        "texto": "Una metric view es un objeto de Unity Catalog: se crea con SQL o desde Catalog Explorer y se protege con privilegios estándar.",
+        "estilo": "info"
+      }
     },
     {
       "tipo": "seccion",
@@ -640,6 +939,38 @@
     },
     {
       "tipo": "tarjetas",
+      "titulo": "Las preguntas de prueba cubren cinco casos distintos",
+      "items": [
+        {
+          "titulo": "Consulta simple",
+          "texto": "¿Cuántos clientes hay por segmento?",
+          "icono": "tabla"
+        },
+        {
+          "titulo": "Métrica definida",
+          "texto": "¿Cuáles fueron las ventas netas del año?",
+          "icono": "grafico"
+        },
+        {
+          "titulo": "Cruce de dominios",
+          "texto": "¿Cuánta cartera vencida tiene el segmento Corporativo?",
+          "icono": "enlace"
+        },
+        {
+          "titulo": "Sinónimos",
+          "texto": "¿Cuál es el lead time promedio?",
+          "icono": "conversacion"
+        },
+        {
+          "titulo": "Sin respuesta",
+          "texto": "¿Cuál es el salario promedio de los clientes? Debe decir que no hay datos.",
+          "icono": "alerta"
+        }
+      ],
+      "notas": "Son cinco de las diez preguntas del archivo genie/preguntas_prueba.md. La última es una prueba de honestidad: no existe un campo de salario, y Genie debe decirlo en lugar de inventar una respuesta. La de cartera vencida cruza finanzas y comercial pasando por pedidos."
+    },
+    {
+      "tipo": "tarjetas",
       "titulo": "Dónde profundizar en la documentación oficial",
       "items": [
         {
@@ -674,303 +1005,6 @@
         }
       ],
       "notas": "Enlaces completos: https://docs.databricks.com/aws/en/genie/genie-ontology ; https://docs.databricks.com/aws/en/uc-semantics/ ; https://docs.databricks.com/aws/en/uc-semantics/metric-views/ ; https://docs.databricks.com/aws/en/uc-semantics/pages ; https://www.databricks.com/en/blog/operationalizing-genie-ontology-your-data-stack ; https://databricks.com/blog/announcing-ga-genie-ontology . Referencia YAML: https://docs.databricks.com/aws/en/uc-semantics/metric-views/yaml-reference . Los términos en inglés son los de la interfaz y la documentación."
-    },
-    {
-      "tipo": "kpis",
-      "titulo": "Databricks reporta 91% de acierto con Genie Ontology",
-      "items": [
-        {
-          "valor": "91%",
-          "texto": "Acierto de Genie con ontología en la prueba",
-          "icono": "objetivo"
-        },
-        {
-          "valor": "45% y 58%",
-          "texto": "Acierto de otros dos agentes en la misma prueba",
-          "icono": "robot"
-        },
-        {
-          "valor": "100 s",
-          "texto": "Tiempo medio por tarea de Genie",
-          "icono": "tiempo"
-        }
-      ],
-      "conclusion": {
-        "titulo": "Cuidado:",
-        "texto": "Es una prueba del proveedor, con datos ficticios de una energética del Reino Unido. Úsala como referencia, no como garantía.",
-        "estilo": "alerta"
-      },
-      "notas": "Fuente: blog Announcing GA of Genie Ontology, 11 de noviembre de 2026. Benchmark con Turing: plataforma Databricks simulada de un proveedor energético ficticio del Reino Unido, cada agente respondió cinco veces por tarea y la rúbrica se definió antes. Genie: 91% de acierto, 100 s y 432 mil tokens por ejecución. Agente A: 45%, 435 s y 889 mil tokens. Agente B: 58%, 307 s y 1,05 millones de tokens. El blog afirma 1,6 veces la tasa del agente más fuerte, menos de la mitad de tokens y entre 3 y 4 veces más rápido. No está verificado de forma independiente.",
-      "oculta": true,
-      "kicker": "Anexo"
-    },
-    {
-      "tipo": "tarjetas",
-      "titulo": "Seis términos más que conviene tener claros",
-      "items": [
-        {
-          "titulo": "Dominio",
-          "texto": "Agrupación de assets por área de negocio, como comercial o finanzas.",
-          "icono": "jerarquia"
-        },
-        {
-          "titulo": "Wiki",
-          "texto": "Documentación de una tabla dentro de Catalog Explorer. Está en Beta.",
-          "icono": "libro"
-        },
-        {
-          "titulo": "Certificación",
-          "texto": "Marca que indica si un asset es confiable (Certified) o está obsoleto (Deprecated).",
-          "icono": "check"
-        },
-        {
-          "titulo": "Governed tag",
-          "texto": "Etiqueta con permisos propios. Los dominios y la certificación se construyen sobre ellas.",
-          "icono": "llave"
-        },
-        {
-          "titulo": "Fragmento",
-          "texto": "Pieza de contexto de negocio que Genie extrae solo de tus assets, también llamada snippet.",
-          "icono": "idea"
-        },
-        {
-          "titulo": "OntoRank",
-          "texto": "Algoritmo que ordena el conocimiento por autoridad, relevancia y permisos.",
-          "icono": "objetivo"
-        }
-      ],
-      "notas": "Glosario rápido. Dominio y governed tag: según la página de dominios, un dominio se construye sobre un governed tag. Certificación: usa la etiqueta de sistema system.certification_status con los valores certified y deprecated. Wiki: documenta una tabla, está en Beta. Fragmento: la documentación los llama snippets y los describe como piezas de contexto que Genie extrae y mantiene. OntoRank: según el blog del anuncio de disponibilidad general (11 de noviembre de 2026), pondera la autoridad de la fuente, la certificación, la experiencia de las personas, la popularidad y la recencia. Cada término se explica con detalle en las diapositivas siguientes.",
-      "oculta": true,
-      "kicker": "Anexo"
-    },
-    {
-      "tipo": "tarjetas",
-      "titulo": "Discover es la puerta de entrada para encontrar datos",
-      "items": [
-        {
-          "titulo": "Por dominio",
-          "texto": "Tarjetas de dominio y de subdominio, hasta cinco niveles de profundidad.",
-          "icono": "jerarquia"
-        },
-        {
-          "titulo": "Recomendados",
-          "texto": "Genie propone dominios y assets; un curador los revisa y los publica.",
-          "icono": "robot"
-        },
-        {
-          "titulo": "Por tipo de asset",
-          "texto": "Secciones de tablas, dashboards y Genie Agents, con certificados y sugeridos por IA.",
-          "icono": "tabla"
-        },
-        {
-          "titulo": "Pages (Beta)",
-          "texto": "Sección propia y también dentro de cada dominio, con filtro y búsqueda.",
-          "icono": "documento"
-        },
-        {
-          "titulo": "Búsqueda",
-          "texto": "Filtro **Domain**: incluye los assets heredados del catálogo o del esquema.",
-          "icono": "buscar"
-        },
-        {
-          "titulo": "Alcance (Beta)",
-          "texto": "Workspace actual, o todos los workspaces a los que el usuario tiene acceso.",
-          "icono": "nube"
-        }
-      ],
-      "notas": "Página Discover (actualizada el 12 de noviembre de 2026): es una experiencia curada para descubrir assets e insights sin conocer la jerarquía del catálogo. Tres personas: curators (crean dominios, asignan assets, personalizan páginas y certifican Pages), Page managers y consumers. Dashboards y Genie Agents solo aparecen a usuarios con el entitlement Consumer access o Databricks SQL access. En workspaces con perfil de seguridad de cumplimiento la página Discover viene deshabilitada por defecto y un administrador debe habilitarla en las vistas previas. Si usas Free Edition, confirma qué secciones ves.",
-      "oculta": true,
-      "kicker": "Anexo"
-    },
-    {
-      "tipo": "dos_columnas",
-      "titulo": "Una Page define un concepto y un wiki documenta una tabla",
-      "izquierda": {
-        "etiqueta": "Page",
-        "titulo": "Un concepto de negocio",
-        "puntos": [
-          "Define un término, una entidad o una sigla",
-          "Puede abarcar muchos assets",
-          "Pertenece a un dominio",
-          "Genie la cita en su respuesta"
-        ],
-        "estilo": "info"
-      },
-      "derecha": {
-        "etiqueta": "Wiki (Beta)",
-        "titulo": "El contexto de una tabla",
-        "puntos": [
-          "Documenta el significado y las fuentes de una tabla",
-          "Vive en Catalog Explorer",
-          "Hereda los privilegios de la tabla",
-          "Su campo Sources puede enlazar Pages"
-        ],
-        "estilo": "neutro"
-      },
-      "notas": "La página de wikis lo dice así: un wiki documenta una tabla, una Page define un concepto de negocio que puede abarcar muchos assets. Usa un wiki para el contexto de una tabla concreta y una Page para una definición compartida. Los wikis están en Beta y los administra el administrador de cuenta desde la página Previews.",
-      "oculta": true,
-      "kicker": "Anexo"
-    },
-    {
-      "tipo": "texto",
-      "titulo": "Ejemplo: la Page Ventas netas del taller",
-      "puntos": [
-        "**Domain**: comercial.",
-        "**Synonyms**: ventas, ingresos.",
-        "**Description**: ingresos de los pedidos que no están cancelados.",
-        "**Page body**: suma de cantidad por precio unitario, sin pedidos cancelados.",
-        "**Related assets**: `mv_ventas`, `pedidos` y `pedido_detalle`."
-      ],
-      "destacado": {
-        "icono": "idea",
-        "titulo": "Ejemplo de diseño",
-        "texto": "Esta Page no se ha creado en ningún workspace. Es la que se propone crear en el taller.",
-        "estilo": "alerta"
-      },
-      "notas": "Ilustra cómo se llenarían los campos de una Page con la métrica del taller. La definición coincide con la metric view mv_ventas y con las instrucciones de Genie del repositorio. Cuando exista la Page, Genie la preferirá sobre el conocimiento aprendido y la citará. Verificar antes si el workspace de Free Edition tiene habilitadas las Pages.",
-      "oculta": true,
-      "kicker": "Anexo"
-    },
-    {
-      "tipo": "tarjetas",
-      "titulo": "Un wiki documenta una tabla y está en Beta",
-      "items": [
-        {
-          "titulo": "Contenido",
-          "texto": "Una Description de una línea, un Page body con texto enriquecido y enlaces en Sources.",
-          "icono": "libro"
-        },
-        {
-          "titulo": "Cómo se crea",
-          "texto": "En la pestaña Overview de la tabla: **Create wiki**, y luego Save as draft o Publish.",
-          "icono": "config"
-        },
-        {
-          "titulo": "Colaboración",
-          "texto": "Quien ve la tabla puede comentar, sugerir cambios y reaccionar con votos.",
-          "icono": "conversacion"
-        },
-        {
-          "titulo": "Permisos",
-          "texto": "Crear y publicar requiere MANAGE o ser dueño de la tabla. El wiki no es un securable.",
-          "icono": "candado"
-        }
-      ],
-      "notas": "Página de wikis (actualizada el 13 de noviembre de 2026). Un wiki no reemplaza el comentario de la tabla: al crearlo, el comentario existente rellena el cuerpo, y después son independientes; COMMENT ON TABLE sigue funcionando. Ver un wiki publicado requiere SELECT, BROWSE, READ_METADATA o MANAGE sobre la tabla; ver borradores requiere READ_METADATA, MANAGE o ser dueño. Funciona en tablas gestionadas, externas, foráneas y streaming, vistas, vistas materializadas y metric views. No está disponible en recursos compartidos por OpenSharing ni en GovCloud. Se puede redactar con Genie Code y hay API REST. Advertencia: no incluir datos personales; sin claves gestionadas por el cliente.",
-      "oculta": true,
-      "kicker": "Anexo"
-    },
-    {
-      "tipo": "tarjetas",
-      "titulo": "Los metadatos de agente le enseñan a Genie el negocio",
-      "items": [
-        {
-          "titulo": "display_name",
-          "texto": "Etiqueta legible que reemplaza el nombre técnico en los dashboards. Hasta 255 caracteres.",
-          "icono": "libro"
-        },
-        {
-          "titulo": "synonyms",
-          "texto": "Hasta 10 nombres alternativos por campo o medida. Genie los importa automáticamente.",
-          "icono": "conversacion"
-        },
-        {
-          "titulo": "format",
-          "texto": "Cómo se muestra el valor: número, moneda, porcentaje, bytes, fecha o fecha y hora.",
-          "icono": "tabla"
-        },
-        {
-          "titulo": "Requisitos",
-          "texto": "Spec 1.1 y DBR 17.3 o superior. Los comentarios con # se pierden al guardar el YAML.",
-          "icono": "alerta"
-        }
-      ],
-      "notas": "Página agent-metadata (actualizada el 9 de octubre de 2026). Los metadatos viven en el YAML de la metric view y se aplican a campos y medidas. La documentación dice que display_name y format se propagan a los dashboards AI/BI, y que Genie importa los sinónimos automáticamente; solo los sinónimos se documentan como mejora directa para Genie. Ejemplos de la página: order time y date of order para order_date, y revenue y total sales para total_revenue. El archivo sql/01_metric_view_ventas.sql del repositorio ya incluye los sinónimos ventas, ingresos, utilidad y rentabilidad.",
-      "oculta": true,
-      "kicker": "Anexo"
-    },
-    {
-      "tipo": "tarjetas",
-      "titulo": "La misma métrica llega a Genie, dashboards y alertas",
-      "items": [
-        {
-          "titulo": "Genie",
-          "texto": "Responde preguntas de negocio con la definición certificada.",
-          "icono": "robot"
-        },
-        {
-          "titulo": "Dashboards AI/BI",
-          "texto": "Aplican MEASURE solos y muestran sinónimos y formato.",
-          "icono": "grafico"
-        },
-        {
-          "titulo": "Alertas",
-          "texto": "Avisan sobre la misma métrica que ve el negocio.",
-          "icono": "alerta"
-        },
-        {
-          "titulo": "Herramientas BI",
-          "texto": "Tableau, Sigma, Power BI y Excel, según la conexión.",
-          "icono": "herramientas"
-        }
-      ],
-      "notas": "La documentación lista como consumidores: Genie Agents, dashboards AI/BI, alertas, query profile, JDBC y ODBC, Tableau, Sigma, Power BI (modelos semánticos en vista previa privada o SQL personalizado), Excel y Google Sheets. Genie Code es otra cosa: un asistente que genera o edita el YAML en lenguaje natural desde el editor de metric views.",
-      "oculta": true,
-      "kicker": "Anexo"
-    },
-    {
-      "tipo": "texto",
-      "titulo": "Antes de crear una metric view, revisa requisitos y límites",
-      "puntos": [
-        "**Cómputo**: SQL warehouse o compute con DBR 17.3 o superior.",
-        "**Permisos**: SELECT en la fuente, CREATE TABLE y USE SCHEMA.",
-        "**Sin SELECT ***: cada medida va con `MEASURE()`.",
-        "**Sin join directo**: para unirla, envuélvela en un CTE.",
-        "**Sin identidad del usuario**: no admite `current_user()`."
-      ],
-      "notas": "Requisitos de la documentación de crear metric views: SELECT sobre la fuente, CREATE TABLE y USE SCHEMA en el esquema, USE CATALOG, y CAN USE sobre un SQL warehouse o compute con DBR 17.3 o superior. Hitos de runtime: la spec 1.1 y los metadatos de agente piden 17.3; one_to_many pide 18.1; parameters pide 18.2. Para materializar la fuente no puede tener seguridad por fila, máscaras de columna ni políticas ABAC. Los filtros, campos y medidas no pueden usar expresiones que dependan de quien invoca, como current_user() o is_member().",
-      "destacado": {
-        "icono": "candado",
-        "titulo": "Un objeto más de Unity Catalog",
-        "texto": "Una metric view es un objeto de Unity Catalog: se crea con SQL o desde Catalog Explorer y se protege con privilegios estándar.",
-        "estilo": "info"
-      },
-      "oculta": true,
-      "kicker": "Anexo"
-    },
-    {
-      "tipo": "tarjetas",
-      "titulo": "Las preguntas de prueba cubren cinco casos distintos",
-      "items": [
-        {
-          "titulo": "Consulta simple",
-          "texto": "¿Cuántos clientes hay por segmento?",
-          "icono": "tabla"
-        },
-        {
-          "titulo": "Métrica definida",
-          "texto": "¿Cuáles fueron las ventas netas del año?",
-          "icono": "grafico"
-        },
-        {
-          "titulo": "Cruce de dominios",
-          "texto": "¿Cuánta cartera vencida tiene el segmento Corporativo?",
-          "icono": "enlace"
-        },
-        {
-          "titulo": "Sinónimos",
-          "texto": "¿Cuál es el lead time promedio?",
-          "icono": "conversacion"
-        },
-        {
-          "titulo": "Sin respuesta",
-          "texto": "¿Cuál es el salario promedio de los clientes? Debe decir que no hay datos.",
-          "icono": "alerta"
-        }
-      ],
-      "notas": "Son cinco de las diez preguntas del archivo genie/preguntas_prueba.md. La última es una prueba de honestidad: no existe un campo de salario, y Genie debe decirlo en lugar de inventar una respuesta. La de cartera vencida cruza finanzas y comercial pasando por pedidos.",
-      "oculta": true,
-      "kicker": "Anexo"
     },
     {
       "tipo": "gracias",
