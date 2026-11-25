@@ -116,18 +116,53 @@ entidades:
 # Métricas de negocio: definiciones que Genie debe usar siempre igual.
 metricas:
   - nombre: Ventas netas
+    dominio: comercial
+    metric_view: workspace.comercial.mv_ventas
     definicion: Suma de cantidad * precio_unitario de pedidos con estado distinto de Cancelado.
     sql: "SUM(d.cantidad * d.precio_unitario) FILTER (WHERE p.estado <> 'Cancelado')"
     sinonimos: [ventas, ingresos, facturación bruta]
   - nombre: Margen
+    dominio: comercial
+    metric_view: workspace.comercial.mv_ventas
     definicion: Ventas netas menos cantidad * costo del producto.
     sql: "SUM((d.precio_unitario - pr.costo) * d.cantidad) FILTER (WHERE p.estado <> 'Cancelado')"
     sinonimos: [utilidad, rentabilidad]
   - nombre: Días de entrega
+    dominio: logistica
+    metric_view: workspace.logistica.mv_logistica
     definicion: Días entre fecha_despacho y fecha_entrega de despachos entregados.
     sql: "AVG(DATEDIFF(fecha_entrega, fecha_despacho)) FILTER (WHERE estado_entrega = 'Entregado')"
     sinonimos: [lead time, tiempo de entrega]
   - nombre: Cartera vencida
+    dominio: finanzas
+    metric_view: workspace.finanzas.mv_finanzas
     definicion: Suma de valor_total de facturas con estado_pago = 'Vencida'.
     sql: "SUM(valor_total) FILTER (WHERE estado_pago = 'Vencida')"
     sinonimos: [mora, deuda vencida]
+
+  # Metric views: cada métrica vive en la metric view de su dominio (ver sql/01 a sql/03).
+  - nombre: Despachos
+    dominio: logistica
+    metric_view: workspace.logistica.mv_logistica
+    definicion: Cantidad de despachos.
+    sinonimos: [envíos, entregas]
+  - nombre: Tasa de devolución
+    dominio: logistica
+    metric_view: workspace.logistica.mv_logistica
+    definicion: Despachos con estado Devuelto dividido entre el total de despachos.
+    sinonimos: [devoluciones, porcentaje de devueltos]
+  - nombre: Facturación
+    dominio: finanzas
+    metric_view: workspace.finanzas.mv_finanzas
+    definicion: Suma del valor total de las facturas.
+    sinonimos: [facturado, valor facturado]
+  - nombre: Cartera pendiente
+    dominio: finanzas
+    metric_view: workspace.finanzas.mv_finanzas
+    definicion: Suma del valor total de las facturas con estado_pago = 'Pendiente'.
+    sinonimos: [por cobrar]
+  - nombre: Porcentaje de cartera vencida
+    dominio: finanzas
+    metric_view: workspace.finanzas.mv_finanzas
+    definicion: Cartera vencida dividida entre la facturación total.
+    sinonimos: [mora relativa]
