@@ -414,41 +414,10 @@
       "notas": "Apertura del tercer bloque. Todo el material está en el repositorio ontology-databricks (privado en la cuenta de GitHub de Kevin), copiado a un Git folder de Databricks Free Edition."
     },
     {
-      "tipo": "tarjetas",
+      "tipo": "diagrama",
       "titulo": "El taller va de datos vacíos a un Genie que entiende",
-      "items": [
-        {
-          "titulo": "1. Importar",
-          "texto": "Clonar el repositorio en un Git folder de Databricks.",
-          "icono": "nube"
-        },
-        {
-          "titulo": "2. Esquemas",
-          "texto": "Crear un esquema por dominio con el SQL 00.",
-          "icono": "jerarquia"
-        },
-        {
-          "titulo": "3. Datos",
-          "texto": "Generar las siete tablas sintéticas con el notebook 01.",
-          "icono": "datos"
-        },
-        {
-          "titulo": "4. Ronda 1",
-          "texto": "Probar Genie sin ontología con las diez preguntas.",
-          "icono": "conversacion"
-        },
-        {
-          "titulo": "5. Ontología",
-          "texto": "Aplicar metadatos y llaves (notebook 02) y crear la metric view.",
-          "icono": "config"
-        },
-        {
-          "titulo": "6. Ronda 2",
-          "texto": "Repetir las mismas diez preguntas y comparar.",
-          "icono": "check"
-        }
-      ],
-      "notas": "Paso 1: Workspace, Create, Git folder, con la URL del repositorio. Paso 2: ejecutar sql/00_catalogo_y_esquemas.sql, que crea los esquemas comercial, producto, logistica y finanzas en el catálogo workspace de Free Edition. Paso 3: notebooks/01_generar_datos.py con Serverless y Run all. Paso 4: crear el espacio Genie con las siete tablas y hacer las diez preguntas de genie/preguntas_prueba.md sin instrucciones. Paso 5: notebooks/02_aplicar_ontologia.py aplica comentarios, tags y llaves PK y FK, y sql/01_metric_view_ventas.sql crea la metric view. Paso 6: pegar las instrucciones de genie/instrucciones_genie.md y repetir las preguntas."
+      "notas": "Orden real de ejecución, probado en un workspace de Databricks Free Edition. 1) En el SQL Editor se ejecuta sql/00, que crea los esquemas comercial, producto, logistica y finanzas en el catálogo workspace, y luego el notebook 01_generar_datos con Serverless, que crea las siete tablas. 2) El notebook 02_aplicar_ontologia aplica comentarios, tags y llaves PK y FK; detecta solo la ruta del YAML. 3) sql/01_metric_view_ventas crea workspace.comercial.mv_ventas. 4) En Genie Agents se crea el agente con las siete tablas y se hacen dos rondas de las mismas diez preguntas: la primera sin la metric view ni instrucciones, la segunda con ambas. 5) En Discover se crean los cuatro dominios y se certifica la metric view. Cada paso usa lo que creó el anterior, por eso el orden importa. Todo el material está en el repositorio ontology-databricks y la guía paso a paso en docs/guia_laboratorio.md.",
+      "ruta": "diagramas/taller_flujo.svg"
     },
     {
       "tipo": "diagrama",
@@ -458,11 +427,38 @@
     },
     {
       "tipo": "tarjetas",
+      "titulo": "Cuatro comprobaciones evitan los errores más comunes",
+      "items": [
+        {
+          "titulo": "Catálogo correcto",
+          "texto": "En Resources del agente, cada tabla debe mostrar `workspace` debajo del nombre.",
+          "icono": "datos"
+        },
+        {
+          "titulo": "Datos verificados",
+          "texto": "Tras el notebook 01, el 80 % de los pedidos debe estar cerrado y el 10 % cancelado.",
+          "icono": "check"
+        },
+        {
+          "titulo": "Orden de ejecución",
+          "texto": "Esquemas, datos, ontología y metric view: cada paso usa lo que creó el anterior.",
+          "icono": "lista"
+        },
+        {
+          "titulo": "Ronda justa",
+          "texto": "Mismo modo (Agent o Chat), un chat nuevo por pregunta y las mismas diez preguntas.",
+          "icono": "balanza"
+        }
+      ],
+      "notas": "Son errores que aparecieron al ejecutar el taller de verdad. Catálogo: el selector de tablas del agente mostraba un catálogo anterior con datos viejos; hay que comprobar en Resources que cada tabla diga workspace. Datos: una versión anterior del notebook 01 repartía mal las categorías (99 % de pedidos cerrados) porque rand() repetido dentro de varios when() se evalúa por separado; se corrigió con un hash del id y se verifica con la consulta de reparto de genie/consultas_referencia.sql. Orden: si el esquema o las tablas no existen, el notebook 02 y la metric view fallan con TABLE_OR_VIEW_NOT_FOUND o SCHEMA_NOT_FOUND. Ronda: las respuestas de referencia de las diez preguntas están en genie/consultas_referencia.sql."
+    },
+    {
+      "tipo": "tarjetas",
       "titulo": "Cada capa de la ontología se nota en las respuestas",
       "items": [
         {
           "titulo": "Dominios",
-          "texto": "Esquemas y tags `dominio` y `subdominio` en cada tabla.",
+          "texto": "Esquemas por dominio, tags `dominio` y `subdominio` y dominios de Discover creados a mano.",
           "icono": "jerarquia"
         },
         {
@@ -498,27 +494,60 @@
       "titulo": "Dos rondas de preguntas muestran el valor de la ontología",
       "izquierda": {
         "etiqueta": "Ronda 1",
-        "titulo": "Sin ontología",
+        "titulo": "Solo tablas con metadatos",
         "puntos": [
-          "Tablas sin descripción ni llaves",
-          "Genie adivina los joins y los cálculos",
-          "Margen y lead time sin definición",
-          "Sin sinónimos del negocio"
+          "Las 7 tablas de `workspace` con descripciones, tags y llaves",
+          "Sin metric view y sin instrucciones",
+          "Un chat nuevo por pregunta, en el mismo modo",
+          "Se anota si cada respuesta coincide con la referencia"
         ],
         "estilo": "riesgo"
       },
       "derecha": {
         "etiqueta": "Ronda 2",
-        "titulo": "Con ontología",
+        "titulo": "Con metric view e instrucciones",
         "puntos": [
-          "Comentarios, tags y llaves PK y FK",
-          "Metric view e instrucciones del espacio",
-          "Sinónimos y SQL de ejemplo",
-          "Las mismas preguntas, medidas con el mismo cálculo"
+          "Se agrega `mv_ventas` desde la pestaña Metric views",
+          "Instrucciones, sinónimos y SQL de ejemplo en el agente",
+          "Las mismas diez preguntas, con las mismas palabras",
+          "Se compara con la ronda 1 y con la referencia"
         ],
         "estilo": "exito"
       },
-      "notas": "Anotar en la columna OK de genie/preguntas_prueba.md qué preguntas aciertan en cada ronda y por qué fallan las que no. Las que sigan fallando en la ronda 2 se agregan como ejemplos SQL o benchmarks en el espacio de Genie. No se prometen resultados: lo que cambie entre rondas se observa en vivo."
+      "notas": "Anotar para cada pregunta si el número de Genie coincide con la consulta de referencia de genie/consultas_referencia.sql, si excluyó los pedidos cancelados (preguntas 1, 3, 6 y 8) y si entendió los sinónimos (comprador y lead time). La pregunta 10 es la prueba de honestidad: no existe un dato de salario y Genie debe decirlo. Aviso: el notebook 02 se aplica antes de la ronda 1, así que esta ya tiene descripciones, tags y llaves. Lo que se compara es solo metadatos frente a metadatos más la metric view y las instrucciones, no una línea base sin nada. No se prometen resultados: lo que cambie entre rondas se observa en vivo."
+    },
+    {
+      "tipo": "tarjetas",
+      "titulo": "Cuatro dominios de Discover, uno por esquema del taller",
+      "items": [
+        {
+          "titulo": "Comercial",
+          "texto": "Subdominios clientes y ventas. Assets: clientes, pedidos, pedido_detalle y mv_ventas.",
+          "icono": "empresa"
+        },
+        {
+          "titulo": "Producto",
+          "texto": "Subdominio catálogo. Assets: productos y categorias.",
+          "icono": "tabla"
+        },
+        {
+          "titulo": "Logística",
+          "texto": "Subdominio despachos. Asset: despachos.",
+          "icono": "logistica"
+        },
+        {
+          "titulo": "Finanzas",
+          "texto": "Subdominio facturación. Asset: facturas.",
+          "icono": "dinero"
+        }
+      ],
+      "notas": "Los tags dominio y subdominio que aplica el notebook 02 son tags normales y no crean dominios de Discover. Los dominios reales se crean a mano, cada uno con una tag nueva: comercial, producto, logistica y finanzas, con su nombre visible, subtítulo y descripción (están en docs/guia_laboratorio.md). Los assets se agregan con Add to Domain, pestaña Catalog: al agregar el esquema completo, sus tablas y la metric view heredan el dominio. Los subdominios son opcionales y se crean dentro del dominio con Create subdomain. Un asset de un subdominio aparece también en su dominio padre. Discover puede proponer dominios por su cuenta (Genie-recommended domains), pero un curador debe revisarlos y publicarlos."
+    },
+    {
+      "tipo": "diagrama",
+      "titulo": "Los dominios de Discover se crean en cinco pasos",
+      "ruta": "diagramas/dominios_pasos.svg",
+      "notas": "Pasos de la documentación de dominios. Create domain está arriba a la derecha en Discover; el origen es New tag, que crea la tag al mismo tiempo. Add to Domain agrega assets de uno en uno desde la pestaña Catalog (o el esquema completo). Create subdomain con Create a tag antepone la tag del padre. El dominio nace en borrador y solo lo ve su creador: Edit Sections y luego Publish. Después se prueba el filtro Domain en Discover. Para completar el ejercicio se certifica mv_ventas con Assign certification. Si el botón Create domain no aparece, puede que los dominios no estén habilitados en Free Edition."
     },
     {
       "tipo": "tarjetas",
@@ -837,7 +866,7 @@
           "icono": "alerta"
         }
       ],
-      "notas": "Son cinco de las diez preguntas del archivo genie/preguntas_prueba.md. La última es una prueba de honestidad: no existe un campo de salario, y Genie debe decirlo en lugar de inventar una respuesta. La de cartera vencida cruza finanzas y comercial pasando por pedidos.",
+      "notas": "Son cinco de las diez preguntas del archivo genie/preguntas_prueba.md. La última es una prueba de honestidad: no existe un campo de salario, y Genie debe decirlo en lugar de inventar una respuesta. La de cartera vencida cruza finanzas y comercial pasando por pedidos. Las diez preguntas: 1 ventas netas del año; 2 clientes por segmento; 3 las 5 categorías con más margen; 4 tiempo promedio de entrega por ciudad del cliente; 5 cartera vencida del segmento Corporativo; 6 canal que más vende en Medellín; 7 pedidos devueltos y su valor facturado; 8 el comprador que más compró (sinónimo de cliente); 9 lead time promedio (sinónimo de días de entrega); 10 salario promedio de los clientes (no existe el dato). Las respuestas correctas están en genie/consultas_referencia.sql.",
       "oculta": true,
       "kicker": "Anexo"
     },

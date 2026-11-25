@@ -1,0 +1,13 @@
+{
+  "titulo": "Pasos del taller y dónde se hace cada uno",
+  "zona_pasos": "PASOS DEL TALLER",
+  "zona_quien": "DÓNDE SE HACE",
+  "foco_leyenda": "Objetivo: comparar dos rondas",
+  "pasos": [
+    {"nombre": "Preparar", "sub": "Esquemas y datos", "rol": "SQL y notebook 01", "linea2": "crea 4 esquemas", "linea3": "y 7 tablas"},
+    {"nombre": "Ontología", "sub": "Metadatos y llaves", "rol": "Notebook 02", "linea2": "comentarios y tags", "linea3": "llaves PK y FK"},
+    {"nombre": "Metric view", "sub": "mv_ventas", "rol": "SQL Editor", "linea2": "ventas netas", "linea3": "y margen"},
+    {"nombre": "Genie", "sub": "Dos rondas", "rol": "Genie Agents", "linea2": "10 preguntas", "linea3": "antes y después", "foco": true},
+    {"nombre": "Discover", "sub": "Dominios", "rol": "Discover", "linea2": "4 dominios y", "linea3": "certificar la métrica"}
+  ]
+}

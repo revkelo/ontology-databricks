@@ -1,0 +1,13 @@
+{
+  "titulo": "Cómo se crean los dominios en Discover",
+  "zona_pasos": "PASOS",
+  "zona_quien": "QUÉ PULSAR",
+  "foco_leyenda": "Resultado: se filtra por Domain",
+  "pasos": [
+    {"nombre": "Crear", "sub": "Con una tag nueva", "rol": "Create domain", "linea2": "tag, nombre", "linea3": "y contactos"},
+    {"nombre": "Agregar", "sub": "Esquema completo", "rol": "Add to Domain", "linea2": "pestaña Catalog", "linea3": "hereda el dominio"},
+    {"nombre": "Subdominios", "sub": "Create a tag", "rol": "Create subdomain", "linea2": "opcional", "linea3": "clientes y ventas"},
+    {"nombre": "Publicar", "sub": "De borrador a visible", "rol": "Edit Sections", "linea2": "y luego Publish"},
+    {"nombre": "Probar", "sub": "Filtro Domain", "rol": "Discover", "linea2": "debe salir Comercial", "linea3": "con sus tablas", "foco": true}
+  ]
+}
