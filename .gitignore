@@ -10,3 +10,6 @@ __pycache__/
 presentacion/imgs/
 presentacion/revision/
 presentacion/*.pptx
+presentacion/skill-respaldo/
+presentacion/revision*/
+presentacion/*.pdf
