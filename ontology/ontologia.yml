@@ -1,0 +1,133 @@
+# Fuente única de verdad del laboratorio. De aquí salen: comentarios, tags,
+# llaves PK/FK en Unity Catalog y las instrucciones del espacio Genie.
+catalogo: ontology_lab
+
+dominios:
+  comercial:
+    descripcion: Todo lo relacionado con vender - quién compra y qué pedidos hace.
+    subdominios:
+      clientes: Personas o empresas que compran y su segmentación.
+      ventas: Pedidos y el detalle de lo vendido.
+  producto:
+    descripcion: Lo que la compañía vende y cómo se clasifica.
+    subdominios:
+      catalogo: Productos y categorías.
+  logistica:
+    descripcion: Movimiento físico del pedido hasta el cliente.
+    subdominios:
+      despachos: Salida y entrega de los pedidos.
+  finanzas:
+    descripcion: Cobro y facturación de lo vendido.
+    subdominios:
+      facturacion: Facturas y estado de pago.
+
+entidades:
+  clientes:
+    dominio: comercial
+    subdominio: clientes
+    descripcion: Un cliente. Una fila por cliente.
+    pk: [cliente_id]
+    columnas:
+      cliente_id: Identificador único del cliente.
+      nombre: Nombre del cliente.
+      segmento: "Segmento comercial: Corporativo, Pyme o Personas."
+      ciudad: Ciudad principal del cliente.
+      fecha_alta: Fecha en que se registró el cliente.
+    sinonimos: [cliente, comprador, cuenta]
+  pedidos:
+    dominio: comercial
+    subdominio: ventas
+    descripcion: Un pedido de venta. Una fila por pedido.
+    pk: [pedido_id]
+    fks:
+      - {columnas: [cliente_id], referencia: clientes, ref_columnas: [cliente_id]}
+    columnas:
+      pedido_id: Identificador único del pedido.
+      cliente_id: Cliente que hizo el pedido.
+      fecha_pedido: Fecha en que se hizo el pedido.
+      canal: "Canal de venta: Tienda, Web o Distribuidor."
+      estado: "Estado del pedido: Abierto, Cerrado o Cancelado."
+    sinonimos: [pedido, orden, venta]
+  pedido_detalle:
+    dominio: comercial
+    subdominio: ventas
+    descripcion: Líneas de cada pedido. Una fila por producto dentro de un pedido.
+    pk: [pedido_id, producto_id]
+    fks:
+      - {columnas: [pedido_id], referencia: pedidos, ref_columnas: [pedido_id]}
+      - {columnas: [producto_id], referencia: productos, ref_columnas: [producto_id]}
+    columnas:
+      pedido_id: Pedido al que pertenece la línea.
+      producto_id: Producto vendido.
+      cantidad: Unidades vendidas.
+      precio_unitario: Precio de venta por unidad en pesos (COP).
+    sinonimos: [línea de pedido, ítem, detalle]
+  productos:
+    dominio: producto
+    subdominio: catalogo
+    descripcion: Un producto del catálogo. Una fila por producto.
+    pk: [producto_id]
+    fks:
+      - {columnas: [categoria_id], referencia: categorias, ref_columnas: [categoria_id]}
+    columnas:
+      producto_id: Identificador único del producto.
+      nombre: Nombre del producto.
+      categoria_id: Categoría del producto.
+      costo: Costo unitario en pesos (COP).
+    sinonimos: [producto, referencia, SKU, artículo]
+  categorias:
+    dominio: producto
+    subdominio: catalogo
+    descripcion: Categorías de producto. Una fila por categoría.
+    pk: [categoria_id]
+    columnas:
+      categoria_id: Identificador único de la categoría.
+      nombre: Nombre de la categoría.
+    sinonimos: [categoría, línea de producto]
+  despachos:
+    dominio: logistica
+    subdominio: despachos
+    descripcion: Despacho de un pedido. Una fila por despacho.
+    pk: [despacho_id]
+    fks:
+      - {columnas: [pedido_id], referencia: pedidos, ref_columnas: [pedido_id]}
+    columnas:
+      despacho_id: Identificador único del despacho.
+      pedido_id: Pedido despachado.
+      fecha_despacho: Fecha en que salió el pedido.
+      fecha_entrega: Fecha en que llegó al cliente. Nula si aún no se entrega.
+      estado_entrega: "Estado: En ruta, Entregado o Devuelto."
+    sinonimos: [envío, entrega, despacho]
+  facturas:
+    dominio: finanzas
+    subdominio: facturacion
+    descripcion: Factura emitida por un pedido. Una fila por factura.
+    pk: [factura_id]
+    fks:
+      - {columnas: [pedido_id], referencia: pedidos, ref_columnas: [pedido_id]}
+    columnas:
+      factura_id: Identificador único de la factura.
+      pedido_id: Pedido facturado.
+      fecha_factura: Fecha de emisión.
+      valor_total: Valor total facturado en pesos (COP).
+      estado_pago: "Estado de pago: Pagada, Pendiente o Vencida."
+    sinonimos: [factura, cobro, cartera]
+
+# Métricas de negocio: definiciones que Genie debe usar siempre igual.
+metricas:
+  - nombre: Ventas netas
+    definicion: Suma de cantidad * precio_unitario de pedidos con estado distinto de Cancelado.
+    sql: "SUM(d.cantidad * d.precio_unitario) FILTER (WHERE p.estado <> 'Cancelado')"
+    sinonimos: [ventas, ingresos, facturación bruta]
+  - nombre: Margen
+    definicion: Ventas netas menos cantidad * costo del producto.
+    sql: "SUM((d.precio_unitario - pr.costo) * d.cantidad) FILTER (WHERE p.estado <> 'Cancelado')"
+    sinonimos: [utilidad, rentabilidad]
+  - nombre: Días de entrega
+    definicion: Días entre fecha_despacho y fecha_entrega de despachos entregados.
+    sql: "AVG(DATEDIFF(fecha_entrega, fecha_despacho)) FILTER (WHERE estado_entrega = 'Entregado')"
+    sinonimos: [lead time, tiempo de entrega]
+  - nombre: Cartera vencida
+    definicion: Suma de valor_total de facturas con estado_pago = 'Vencida'.
+    sql: "SUM(valor_total) FILTER (WHERE estado_pago = 'Vencida')"
+    sinonimos: [mora, deuda vencida]
