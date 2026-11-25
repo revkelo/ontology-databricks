@@ -4,13 +4,20 @@
 # MAGIC Lee `ontology/ontologia.yml` y escribe en las tablas: comentarios, tags de dominio/subdominio
 # MAGIC y llaves PK/FK informativas. Genie usa todo esto para entender los datos.
 # MAGIC
-# MAGIC Si moviste el repo, ajusta `RUTA_YML`.
+# MAGIC La ruta del archivo YAML se detecta sola a partir de la ubicación de este notebook.
 
 # COMMAND ----------
 
+import os
 import yaml
 
-RUTA_YML = "/Workspace/Users/kgagudelo@gmail.com/ontology-databricks/ontology/ontologia.yml"
+# Este notebook vive en <repo>/notebooks/; el YAML está en <repo>/ontology/. No hace falta escribir ninguna ruta.
+ruta_notebook = dbutils.notebook.entry_point.getDbutils().notebook().getContext().notebookPath().get()
+RAIZ_REPO = "/Workspace" + os.path.dirname(os.path.dirname(ruta_notebook))
+RUTA_YML = RAIZ_REPO + "/ontology/ontologia.yml"
+print("Leyendo:", RUTA_YML)
+if not os.path.exists(RUTA_YML):
+    raise FileNotFoundError(f"No existe {RUTA_YML}. Haz Pull en el Git folder y revisa que la carpeta ontology/ esté en el repo.")
 with open(RUTA_YML, encoding="utf-8") as f:
     onto = yaml.safe_load(f)
 CAT = onto["catalogo"]
