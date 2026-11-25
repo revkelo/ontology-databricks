@@ -1,6 +1,6 @@
 # Instrucciones para el espacio Genie
 
-Crea un espacio Genie sobre las 7 tablas de `ontology_lab` (comercial, producto, logistica, finanzas)
+Crea un espacio Genie sobre las 7 tablas de `workspace` (comercial, producto, logistica, finanzas)
 y pega lo siguiente en **Instructions**.
 
 ## Instrucciones generales (texto)
@@ -36,8 +36,8 @@ Ventas netas por mes:
 ```sql
 SELECT date_trunc('month', p.fecha_pedido) AS mes,
        SUM(d.cantidad * d.precio_unitario) AS ventas_netas
-FROM ontology_lab.comercial.pedidos p
-JOIN ontology_lab.comercial.pedido_detalle d USING (pedido_id)
+FROM workspace.comercial.pedidos p
+JOIN workspace.comercial.pedido_detalle d USING (pedido_id)
 WHERE p.estado <> 'Cancelado'
 GROUP BY 1 ORDER BY 1;
 ```
@@ -46,10 +46,10 @@ Margen por categoría:
 ```sql
 SELECT c.nombre AS categoria,
        SUM((d.precio_unitario - pr.costo) * d.cantidad) AS margen
-FROM ontology_lab.comercial.pedidos p
-JOIN ontology_lab.comercial.pedido_detalle d USING (pedido_id)
-JOIN ontology_lab.producto.productos pr USING (producto_id)
-JOIN ontology_lab.producto.categorias c USING (categoria_id)
+FROM workspace.comercial.pedidos p
+JOIN workspace.comercial.pedido_detalle d USING (pedido_id)
+JOIN workspace.producto.productos pr USING (producto_id)
+JOIN workspace.producto.categorias c USING (categoria_id)
 WHERE p.estado <> 'Cancelado'
 GROUP BY 1 ORDER BY 2 DESC;
 ```

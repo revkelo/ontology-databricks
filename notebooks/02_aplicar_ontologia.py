@@ -4,13 +4,13 @@
 # MAGIC Lee `ontology/ontologia.yml` y escribe en las tablas: comentarios, tags de dominio/subdominio
 # MAGIC y llaves PK/FK informativas. Genie usa todo esto para entender los datos.
 # MAGIC
-# MAGIC Cambia `RUTA_YML` por la ruta del archivo en tu workspace (Repos o Workspace).
+# MAGIC Si moviste el repo, ajusta `RUTA_YML`.
 
 # COMMAND ----------
 
 import yaml
 
-RUTA_YML = "/Workspace/Repos/<usuario>/ontology-databricks/ontology/ontologia.yml"  # <- ajusta
+RUTA_YML = "/Workspace/Users/kgagudelo@gmail.com/ontology-databricks/ontology/ontologia.yml"
 with open(RUTA_YML, encoding="utf-8") as f:
     onto = yaml.safe_load(f)
 CAT = onto["catalogo"]
