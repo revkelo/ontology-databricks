@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 444" width="1120" height="444" role="img" aria-labelledby="flujo-page-title flujo-page-desc">
+<title id="flujo-page-title">Flujo de una Page de borrador a definición oficial</title>
+<desc id="flujo-page-desc">Cinco pasos: borrador, sugerencias, publicación, certificación y uso en Genie, con quién hace cada uno y el permiso que necesita.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 10 4, 0 8" fill="#5F6B7A"/></marker></defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="40" y="16" width="1040" height="164" rx="8" fill="#F7F9FA" stroke="#DBE3E9" stroke-width="1"/>
+<rect x="56" y="8" width="64" height="16" rx="2" fill="#FFFFFF"/>
+<text x="64" y="20" fill="#5F6B7A" font-size="13" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif">PASOS</text>
+<rect x="40" y="212" width="1040" height="140" rx="8" fill="#F7F9FA" stroke="#DBE3E9" stroke-width="1"/>
+<rect x="56" y="204" width="128" height="16" rx="2" fill="#FFFFFF"/>
+<text x="64" y="216" fill="#5F6B7A" font-size="13" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif">QUIÉN LO HACE</text>
+<path d="M224,98 H266" fill="none" stroke="#5F6B7A" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M434,98 H476" fill="none" stroke="#5F6B7A" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M644,98 H686" fill="none" stroke="#5F6B7A" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M854,98 H896" fill="none" stroke="#5F6B7A" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="56" y="64" width="168" height="68" rx="6" fill="#FFFFFF"/>
+<rect x="56" y="64" width="168" height="68" rx="6" fill="#FFFFFF" stroke="#003865" stroke-width="1.2"/>
+<text x="140.0" y="95" fill="#003865" font-size="17" font-weight="600" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" text-anchor="middle">Borrador</text>
+<text x="140.0" y="115" fill="#5F6B7A" font-size="13" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">Save as draft</text>
+<text x="140.0" y="252" fill="#003865" font-size="17" font-weight="600" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" text-anchor="middle">Consumer o dueño</text>
+<text x="140.0" y="278" fill="#1F2933" font-size="14" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">crea el borrador</text>
+<rect x="266" y="64" width="168" height="68" rx="6" fill="#FFFFFF"/>
+<rect x="266" y="64" width="168" height="68" rx="6" fill="#FFFFFF" stroke="#003865" stroke-width="1.2"/>
+<text x="350.0" y="95" fill="#003865" font-size="17" font-weight="600" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" text-anchor="middle">Sugerencias</text>
+<text x="350.0" y="115" fill="#5F6B7A" font-size="13" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">Cambios en lotes</text>
+<text x="350.0" y="252" fill="#003865" font-size="17" font-weight="600" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" text-anchor="middle">Consumers</text>
+<text x="350.0" y="278" fill="#1F2933" font-size="14" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">comentan y sugieren</text>
+<text x="350.0" y="302" fill="#5F6B7A" font-size="14" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">cambios en lotes</text>
+<rect x="476" y="64" width="168" height="68" rx="6" fill="#FFFFFF"/>
+<rect x="476" y="64" width="168" height="68" rx="6" fill="#FFFFFF" stroke="#003865" stroke-width="1.2"/>
+<text x="560.0" y="95" fill="#003865" font-size="17" font-weight="600" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" text-anchor="middle">Publicación</text>
+<text x="560.0" y="115" fill="#5F6B7A" font-size="13" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">Publish</text>
+<text x="560.0" y="252" fill="#003865" font-size="17" font-weight="600" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" text-anchor="middle">Page manager</text>
+<text x="560.0" y="278" fill="#1F2933" font-size="14" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">publica o despublica</text>
+<text x="560.0" y="302" fill="#5F6B7A" font-size="14" font-family="Consolas, 'Segoe UI', monospace" text-anchor="middle">MANAGE PAGES</text>
+<rect x="686" y="64" width="168" height="68" rx="6" fill="#FFFFFF"/>
+<rect x="686" y="64" width="168" height="68" rx="6" fill="#FFFFFF" stroke="#003865" stroke-width="1.2"/>
+<text x="770.0" y="95" fill="#003865" font-size="17" font-weight="600" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" text-anchor="middle">Certificación</text>
+<text x="770.0" y="115" fill="#5F6B7A" font-size="13" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">Assign certification</text>
+<text x="770.0" y="252" fill="#003865" font-size="17" font-weight="600" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" text-anchor="middle">Curator</text>
+<text x="770.0" y="278" fill="#1F2933" font-size="14" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">certifica o depreca</text>
+<text x="770.0" y="302" fill="#5F6B7A" font-size="14" font-family="Consolas, 'Segoe UI', monospace" text-anchor="middle">MANAGE DISCOVER</text>
+<text x="770.0" y="324" fill="#5F6B7A" font-size="14" font-family="Consolas, 'Segoe UI', monospace" text-anchor="middle">o MANAGE DOMAIN</text>
+<rect x="896" y="64" width="168" height="68" rx="6" fill="#FFFFFF"/>
+<rect x="896" y="64" width="168" height="68" rx="6" fill="#E5F5FB" stroke="#007AA6" stroke-width="1.6"/>
+<text x="980.0" y="95" fill="#003865" font-size="17" font-weight="600" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" text-anchor="middle">Uso en Genie</text>
+<text x="980.0" y="115" fill="#5F6B7A" font-size="13" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">Cita la definición</text>
+<text x="980.0" y="252" fill="#003865" font-size="17" font-weight="600" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" text-anchor="middle">Genie One</text>
+<text x="980.0" y="278" fill="#1F2933" font-size="14" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">prefiere y cita</text>
+<text x="980.0" y="302" fill="#5F6B7A" font-size="14" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">la Page publicada</text>
+<line x1="40" y1="380" x2="1080" y2="380" stroke="#DBE3E9" stroke-width="1"/>
+<text x="40" y="414" fill="#5F6B7A" font-size="13" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif">LEYENDA</text>
+<path d="M150,410 H180" stroke="#5F6B7A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="190" y="415" fill="#1F2933" font-size="13" font-family="'Segoe UI', 'Selawik', sans-serif">Pasa al siguiente paso</text>
+<rect x="364" y="401" width="30" height="18" rx="3" fill="#E5F5FB" stroke="#007AA6" stroke-width="1.2"/>
+<text x="404" y="415" fill="#1F2933" font-size="13" font-family="'Segoe UI', 'Selawik', sans-serif">Resultado: Genie la usa</text>
+</svg>

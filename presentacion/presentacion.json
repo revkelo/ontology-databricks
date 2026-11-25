@@ -156,36 +156,10 @@
       "notas": "Pantallazo oficial de la página de Domains en Discover. Los dominios permiten que, cuando un mismo término significa cosas distintas según el área, Genie use la definición del dominio adecuado. La gestión se puede delegar: por ejemplo, Finanzas mantiene sus definiciones y Marketing las suyas. En el taller usamos cuatro dominios: comercial, producto, logística y finanzas."
     },
     {
-      "tipo": "tarjetas",
+      "tipo": "diagrama",
       "titulo": "Una Page pasa de borrador a definición oficial",
-      "items": [
-        {
-          "titulo": "1. Borrador",
-          "texto": "Un consumidor o el dueño la crea con **Save as draft**.",
-          "icono": "documento"
-        },
-        {
-          "titulo": "2. Sugerencias",
-          "texto": "Otros comentan y proponen cambios, que se agrupan en lotes.",
-          "icono": "conversacion"
-        },
-        {
-          "titulo": "3. Publicación",
-          "texto": "Un Page manager revisa y la publica con **Publish**.",
-          "icono": "check"
-        },
-        {
-          "titulo": "4. Certificación",
-          "texto": "Un curador la certifica o la depreca.",
-          "icono": "politica"
-        },
-        {
-          "titulo": "5. Uso en Genie",
-          "texto": "Genie la prefiere sobre lo aprendido y la cita en su respuesta.",
-          "icono": "robot"
-        }
-      ],
-      "notas": "Según la documentación de Pages: un consumidor puede ver, comentar, sugerir cambios y crear borradores pero no publicar. El Page owner es dueño de su borrador. El Page manager (permiso MANAGE PAGES) edita, publica, despublica y borra. El curador (MANAGE DISCOVER o MANAGE DOMAIN) además certifica y depreca. Las sugerencias se agrupan en lotes que un manager o curador acepta o rechaza. Un Page publicado se prefiere sobre el conocimiento aprendido y se cita en la respuesta. Los Pages heredan el acceso del dominio. Advertencia de la documentación: no incluir datos personales ni sensibles en los Pages."
+      "notas": "Según la documentación de Pages: un consumidor puede ver, comentar, sugerir cambios y crear borradores pero no publicar. El Page owner es dueño de su borrador. El Page manager (permiso MANAGE PAGES) edita, publica, despublica y borra. El curador (MANAGE DISCOVER o MANAGE DOMAIN) además certifica y depreca. Las sugerencias se agrupan en lotes que un manager o curador acepta o rechaza. Un Page publicado se prefiere sobre el conocimiento aprendido y se cita en la respuesta. Los Pages heredan el acceso del dominio. Advertencia de la documentación: no incluir datos personales ni sensibles en los Pages.",
+      "ruta": "diagramas/flujo_page.svg"
     },
     {
       "tipo": "kpis",
@@ -259,138 +233,10 @@
       "notas": "Esta sección desglosa cada pieza de Unity Catalog semantics. Orden: primero qué assets admite cada pieza, luego dominios y Discover, después Pages y wikis, y al final la certificación. Las metric views se explican en la sección siguiente. Fuentes: páginas de uc-semantics en docs.databricks.com, leídas el 25 de noviembre de 2026."
     },
     {
-      "tipo": "tabla",
+      "tipo": "diagrama",
       "titulo": "Cada pieza aplica a distintos tipos de assets",
-      "columnas": [
-        "Asset",
-        "Dominio",
-        "Certificación",
-        "Wiki"
-      ],
-      "filas": [
-        [
-          "Tablas",
-          {
-            "texto": "Sí",
-            "estado": "ok"
-          },
-          {
-            "texto": "Sí",
-            "estado": "ok"
-          },
-          {
-            "texto": "Sí",
-            "estado": "ok"
-          }
-        ],
-        [
-          "Vistas",
-          "Sin dato",
-          {
-            "texto": "Sí",
-            "estado": "ok"
-          },
-          {
-            "texto": "Sí",
-            "estado": "ok"
-          }
-        ],
-        [
-          "Metric views",
-          {
-            "texto": "Sí",
-            "estado": "ok"
-          },
-          {
-            "texto": "Sí",
-            "estado": "ok"
-          },
-          {
-            "texto": "Sí",
-            "estado": "ok"
-          }
-        ],
-        [
-          "Dashboards",
-          {
-            "texto": "Sí",
-            "estado": "ok"
-          },
-          {
-            "texto": "Sí",
-            "estado": "ok"
-          },
-          {
-            "texto": "No",
-            "estado": "no"
-          }
-        ],
-        [
-          "Genie Agents",
-          {
-            "texto": "Sí",
-            "estado": "ok"
-          },
-          {
-            "texto": "Sí",
-            "estado": "ok"
-          },
-          {
-            "texto": "No",
-            "estado": "no"
-          }
-        ],
-        [
-          "Notebooks",
-          "Sin dato",
-          {
-            "texto": "Sí",
-            "estado": "ok"
-          },
-          {
-            "texto": "No",
-            "estado": "no"
-          }
-        ],
-        [
-          "Catálogos y esquemas",
-          {
-            "texto": "Sí",
-            "estado": "ok"
-          },
-          {
-            "texto": "Sí",
-            "estado": "ok"
-          },
-          {
-            "texto": "No",
-            "estado": "no"
-          }
-        ],
-        [
-          "Pages",
-          {
-            "texto": "Sí",
-            "estado": "ok"
-          },
-          {
-            "texto": "Sí",
-            "estado": "ok"
-          },
-          {
-            "texto": "No",
-            "estado": "no"
-          }
-        ]
-      ],
-      "titulo_panel": "Cómo leerla",
-      "puntos": [
-        "**Sí**: lo confirma la documentación.",
-        "**Sin dato**: la página leída no lo menciona.",
-        "**Herencia**: etiquetar un catálogo o esquema lleva sus assets al dominio.",
-        "**También certificables**: volúmenes, funciones, modelos y Apps."
-      ],
-      "notas": "Databricks no define asset de forma formal ni da una lista cerrada: es un término paraguas de Discover y Catalog Explorer. La matriz sale de tres páginas. Dominios (actualizada el 20 de noviembre de 2026): el selector de assets muestra tablas y metric views en la pestaña Catalog, y dashboards y Genie Agents en la pestaña Workspace; las Pages pertenecen a exactamente un dominio. Certificación (17 de noviembre de 2026): 13 tipos soportados, que son catálogos, esquemas, tablas, vistas, metric views, volúmenes, funciones, modelos registrados, dashboards, Genie Agents, Databricks Apps, notebooks y Pages. Wikis (13 de noviembre de 2026, Beta): tablas gestionadas, externas, foráneas y streaming, vistas, vistas materializadas y metric views; no columnas, esquemas ni catálogos. Donde dice Sin dato, la página de dominios no menciona vistas ni notebooks, pero tampoco los excluye."
+      "notas": "Databricks no define asset de forma formal ni da una lista cerrada: es un término paraguas de Discover y Catalog Explorer. La matriz sale de tres páginas. Dominios (actualizada el 20 de noviembre de 2026): el selector de assets muestra tablas y metric views en la pestaña Catalog, y dashboards y Genie Agents en la pestaña Workspace; las Pages pertenecen a exactamente un dominio. Certificación (17 de noviembre de 2026): 13 tipos soportados, que son catálogos, esquemas, tablas, vistas, metric views, volúmenes, funciones, modelos registrados, dashboards, Genie Agents, Databricks Apps, notebooks y Pages. Wikis (13 de noviembre de 2026, Beta): tablas gestionadas, externas, foráneas y streaming, vistas, vistas materializadas y metric views; no columnas, esquemas ni catálogos. Donde dice Sin dato, la página de dominios no menciona vistas ni notebooks, pero tampoco los excluye.",
+      "ruta": "diagramas/matriz_assets.svg"
     },
     {
       "tipo": "tarjetas",
