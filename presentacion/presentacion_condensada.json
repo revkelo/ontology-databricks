@@ -240,6 +240,20 @@
       "ruta": "diagramas/matriz_assets.svg"
     },
     {
+      "tipo": "imagen",
+      "titulo": "Los dominios ordenan los datos por función de negocio",
+      "ruta": "imgs/dominios_recorte.png",
+      "pie": "Fuente: Databricks (noviembre de 2026). Ejemplo de demostración",
+      "titulo_panel": "Para qué sirven",
+      "puntos": [
+        "**Agrupan activos y subdominios** por finalidad de negocio.",
+        "**Genie elige la definición** del dominio correcto.",
+        "**Cada área mantiene lo suyo**: Finanzas, Marketing, Ventas.",
+        "**Se exploran en Discover**."
+      ],
+      "notas": "Pantallazo oficial de la página de Domains en Discover. Los dominios permiten que, cuando un mismo término significa cosas distintas según el área, Genie use la definición del dominio adecuado. La gestión se puede delegar: por ejemplo, Finanzas mantiene sus definiciones y Marketing las suyas. En el taller usamos cuatro dominios: comercial, producto, logística y finanzas."
+    },
+    {
       "tipo": "diagrama",
       "titulo": "Un dominio es una capa de negocio con jerarquía",
       "notas": "Según la página de dominios (actualizada el 20 de noviembre de 2026), un dominio se construye sobre governed tags: agregar un asset al dominio equivale a aplicarle el tag. Un subdominio parte un dominio grande, por ejemplo Finance con Audit, Tax y FP&A, y puede tener sus propios subdominios. Los dominios son un concepto de cuenta, no de un workspace. En el taller los dominios son comercial, producto, logística y finanzas, y los subdominios clientes, ventas, catálogo, despachos y facturación. Advertencia de la página: tags, nombres, descripciones y subtítulos se replican globalmente, así que no deben llevar datos personales. Jerarquía: un subdominio puede tener sus propios subdominios, hasta cinco niveles; la página dice que el botón Create subdomain no aparece en un dominio de quinto nivel. Cada nivel es una governed tag y la jerarquía se escribe con barras, por ejemplo Ventas, Ventas/Europa y Ventas/Europa/Francia; al crear un subdominio se antepone la tag del padre. Un asset con la tag Ventas/Europa/Francia aparece en Francia y en su padre directo, Europa, pero no recibe automáticamente las tags de los niveles superiores ni aparece en Ventas; el contador de un dominio solo cuenta los assets con su propia tag. Un asset puede estar en varios dominios o subdominios. Databricks no usa el término macro dominio: el dominio de primer nivel cumple ese papel. Los subdominios se gestionan a nivel de workspace; la gestión a nivel de cuenta no está disponible en esta versión. El ejemplo Ventas, Europa y Francia viene de la documentación. En el taller se usan dos niveles: dominio y subdominio.",
@@ -289,6 +303,43 @@
         }
       ],
       "notas": "Pasos de la página de dominios. Crear: botón Create domain arriba a la derecha en Discover; el modal pide un governed tag existente o nuevo, y un tag con barra no sirve para un dominio de primer nivel. Se pueden completar nombre visible, subtítulo, descripción y dueños. El dominio nace en borrador (ícono junto al título). Para publicarlo, Edit Sections y luego Publish; para que la tarjeta de un subdominio aparezca en el padre hay que republicar el padre. Agregar assets requiere permiso para aplicar el tag del dominio. Un asset con el tag Finanzas/Impuestos no recibe automáticamente Finanzas, pero sí aparece en la búsqueda y en la página del padre directo. Esta página no muestra SQL para asignar el tag; sí hay API REST (Beta) y Terraform para gestionar dominios."
+    },
+    {
+      "tipo": "niveles",
+      "titulo": "Tres permisos reparten quién gestiona los dominios",
+      "niveles": [
+        {
+          "nombre": "Cuenta",
+          "instancia": "MANAGE DISCOVER",
+          "participantes": [
+            "Account admins",
+            "Workspace admins"
+          ],
+          "funcion": "Gestiona todos los dominios, subdominios y Pages de la cuenta."
+        },
+        {
+          "nombre": "Dominio",
+          "instancia": "MANAGE DOMAIN",
+          "participantes": [
+            "Curators"
+          ],
+          "funcion": "Gestiona ese dominio, sus subdominios a cualquier nivel y sus Pages."
+        },
+        {
+          "nombre": "Pages",
+          "instancia": "MANAGE PAGES",
+          "participantes": [
+            "Page managers"
+          ],
+          "funcion": "Publica y gestiona Pages sin gestionar el dominio."
+        }
+      ],
+      "transversal": {
+        "nombre": "Consumers",
+        "icono": "personas",
+        "texto": "Buscan, navegan, comentan y sugieren cambios."
+      },
+      "notas": "Según la página de dominios: MANAGE DISCOVER es de nivel cuenta y los account admins y workspace admins lo tienen por defecto; se concede en Discover, menú de tres puntos, Manage Domains, pestaña Permissions. MANAGE DOMAIN se concede sobre un dominio o subdominio, desde Domain permissions, y cubre todo lo que cuelga de él. MANAGE PAGES lo conceden los curators y permite publicar Pages sin gestionar el dominio. Para ver los elementos de un dominio se necesita BROWSE o VIEW. Crear un dominio requiere ser curator, es decir, tener MANAGE DISCOVER o MANAGE DOMAIN."
     },
     {
       "tipo": "tarjetas",
@@ -357,6 +408,25 @@
         "estilo": "riesgo"
       },
       "notas": "Página de certificación y deprecación (actualizada el 17 de noviembre de 2026). Se implementan con la etiqueta de sistema system.certification_status, una etiqueta gobernada que tiene dos valores: certified y deprecated. La certificación añade una capa de confianza sobre las definiciones de dominios, metric views y Pages. La documentación dice que ayuda a Genie One a mejorar sus respuestas priorizando los assets respaldados, pero no describe el mecanismo. No menciona OntoRank; que la certificación sea una señal de OntoRank lo dice el blog del anuncio de GA."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Se pueden certificar trece tipos de objetos",
+      "puntos": [
+        "**Datos**: catálogos, esquemas, tablas, vistas, metric views y volúmenes.",
+        "**Lógica**: funciones y modelos registrados.",
+        "**Análisis**: dashboards, Genie Agents y notebooks.",
+        "**Aplicaciones**: Databricks Apps.",
+        "**Conocimiento**: Pages."
+      ],
+      "destacado": {
+        "icono": "check",
+        "valor": "13",
+        "titulo": "Tipos de objeto",
+        "texto": "Según la página oficial de certificación y deprecación.",
+        "estilo": "info"
+      },
+      "notas": "Lista exacta de la sección Supported object types: catalogs, schemas, tables, views, metric views, volumes, functions, registered models, dashboards, Genie Agents, Databricks Apps, notebooks y Pages. No incluye columnas ni wikis. La búsqueda por etiqueta no está soportada en dashboards, Genie Agents ni Databricks Apps. La página no aclara si el estado se propaga de una tabla a sus vistas o a su catálogo."
     },
     {
       "tipo": "tarjetas",
@@ -606,22 +676,6 @@
       "notas": "Enlaces completos: https://docs.databricks.com/aws/en/genie/genie-ontology ; https://docs.databricks.com/aws/en/uc-semantics/ ; https://docs.databricks.com/aws/en/uc-semantics/metric-views/ ; https://docs.databricks.com/aws/en/uc-semantics/pages ; https://www.databricks.com/en/blog/operationalizing-genie-ontology-your-data-stack ; https://databricks.com/blog/announcing-ga-genie-ontology . Referencia YAML: https://docs.databricks.com/aws/en/uc-semantics/metric-views/yaml-reference . Los términos en inglés son los de la interfaz y la documentación."
     },
     {
-      "tipo": "imagen",
-      "titulo": "Los dominios ordenan los datos por función de negocio",
-      "ruta": "imgs/dominios_recorte.png",
-      "pie": "Fuente: Databricks (noviembre de 2026). Ejemplo de demostración",
-      "titulo_panel": "Para qué sirven",
-      "puntos": [
-        "**Agrupan activos y subdominios** por finalidad de negocio.",
-        "**Genie elige la definición** del dominio correcto.",
-        "**Cada área mantiene lo suyo**: Finanzas, Marketing, Ventas.",
-        "**Se exploran en Discover**."
-      ],
-      "notas": "Pantallazo oficial de la página de Domains en Discover. Los dominios permiten que, cuando un mismo término significa cosas distintas según el área, Genie use la definición del dominio adecuado. La gestión se puede delegar: por ejemplo, Finanzas mantiene sus definiciones y Marketing las suyas. En el taller usamos cuatro dominios: comercial, producto, logística y finanzas.",
-      "oculta": true,
-      "kicker": "Anexo"
-    },
-    {
       "tipo": "kpis",
       "titulo": "Databricks reporta 91% de acierto con Genie Ontology",
       "items": [
@@ -686,45 +740,6 @@
         }
       ],
       "notas": "Glosario rápido. Dominio y governed tag: según la página de dominios, un dominio se construye sobre un governed tag. Certificación: usa la etiqueta de sistema system.certification_status con los valores certified y deprecated. Wiki: documenta una tabla, está en Beta. Fragmento: la documentación los llama snippets y los describe como piezas de contexto que Genie extrae y mantiene. OntoRank: según el blog del anuncio de disponibilidad general (11 de noviembre de 2026), pondera la autoridad de la fuente, la certificación, la experiencia de las personas, la popularidad y la recencia. Cada término se explica con detalle en las diapositivas siguientes.",
-      "oculta": true,
-      "kicker": "Anexo"
-    },
-    {
-      "tipo": "niveles",
-      "titulo": "Tres permisos reparten quién gestiona los dominios",
-      "niveles": [
-        {
-          "nombre": "Cuenta",
-          "instancia": "MANAGE DISCOVER",
-          "participantes": [
-            "Account admins",
-            "Workspace admins"
-          ],
-          "funcion": "Gestiona todos los dominios, subdominios y Pages de la cuenta."
-        },
-        {
-          "nombre": "Dominio",
-          "instancia": "MANAGE DOMAIN",
-          "participantes": [
-            "Curators"
-          ],
-          "funcion": "Gestiona ese dominio, sus subdominios a cualquier nivel y sus Pages."
-        },
-        {
-          "nombre": "Pages",
-          "instancia": "MANAGE PAGES",
-          "participantes": [
-            "Page managers"
-          ],
-          "funcion": "Publica y gestiona Pages sin gestionar el dominio."
-        }
-      ],
-      "transversal": {
-        "nombre": "Consumers",
-        "icono": "personas",
-        "texto": "Buscan, navegan, comentan y sugieren cambios."
-      },
-      "notas": "Según la página de dominios: MANAGE DISCOVER es de nivel cuenta y los account admins y workspace admins lo tienen por defecto; se concede en Discover, menú de tres puntos, Manage Domains, pestaña Permissions. MANAGE DOMAIN se concede sobre un dominio o subdominio, desde Domain permissions, y cubre todo lo que cuelga de él. MANAGE PAGES lo conceden los curators y permite publicar Pages sin gestionar el dominio. Para ver los elementos de un dominio se necesita BROWSE o VIEW. Crear un dominio requiere ser curator, es decir, tener MANAGE DISCOVER o MANAGE DOMAIN.",
       "oculta": true,
       "kicker": "Anexo"
     },
