@@ -5,3 +5,8 @@ __pycache__/
 .env
 .databricks/
 .vscode/
+
+# Presentacion: imagenes de Databricks (con derechos de autor), render y archivo generado
+presentacion/imgs/
+presentacion/revision/
+presentacion/*.pptx
