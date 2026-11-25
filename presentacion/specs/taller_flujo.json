@@ -6,8 +6,8 @@
   "pasos": [
     {"nombre": "Preparar", "sub": "Esquemas y datos", "rol": "SQL y notebook 01", "linea2": "crea 4 esquemas", "linea3": "y 7 tablas"},
     {"nombre": "Ontología", "sub": "Metadatos y llaves", "rol": "Notebook 02", "linea2": "comentarios y tags", "linea3": "llaves PK y FK"},
-    {"nombre": "Metric view", "sub": "mv_ventas", "rol": "SQL Editor", "linea2": "ventas netas", "linea3": "y margen"},
-    {"nombre": "Genie", "sub": "Dos rondas", "rol": "Genie Agents", "linea2": "10 preguntas", "linea3": "antes y después", "foco": true},
-    {"nombre": "Discover", "sub": "Dominios", "rol": "Discover", "linea2": "4 dominios y", "linea3": "certificar la métrica"}
+    {"nombre": "Ronda 1", "sub": "Solo metadatos", "rol": "Genie Agents", "linea2": "10 preguntas", "linea3": "sin metric views"},
+    {"nombre": "Ronda 2", "sub": "Con metric views", "rol": "SQL y Genie", "linea2": "crea 3 metric views", "linea3": "y repite las 10", "foco": true},
+    {"nombre": "Discover", "sub": "Gobierno", "rol": "Discover", "linea2": "dominios y Pages", "linea3": "wikis y certificación"}
   ]
 }

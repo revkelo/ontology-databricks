@@ -29,25 +29,25 @@
 <text x="350" y="302" fill="#5F6B7A" font-size="14" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">llaves PK y FK</text>
 <rect x="476" y="64" width="168" height="68" rx="6" fill="#FFFFFF"/>
 <rect x="476" y="64" width="168" height="68" rx="6" fill="#FFFFFF" stroke="#003865" stroke-width="1.2"/>
-<text x="560" y="95" fill="#003865" font-size="17" font-weight="600" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" text-anchor="middle">Metric view</text>
-<text x="560" y="115" fill="#5F6B7A" font-size="13" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">mv_ventas</text>
-<text x="560" y="252" fill="#003865" font-size="17" font-weight="600" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" text-anchor="middle">SQL Editor</text>
-<text x="560" y="278" fill="#1F2933" font-size="14" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">ventas netas</text>
-<text x="560" y="302" fill="#5F6B7A" font-size="14" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">y margen</text>
+<text x="560" y="95" fill="#003865" font-size="17" font-weight="600" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" text-anchor="middle">Ronda 1</text>
+<text x="560" y="115" fill="#5F6B7A" font-size="13" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">Solo metadatos</text>
+<text x="560" y="252" fill="#003865" font-size="17" font-weight="600" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" text-anchor="middle">Genie Agents</text>
+<text x="560" y="278" fill="#1F2933" font-size="14" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">10 preguntas</text>
+<text x="560" y="302" fill="#5F6B7A" font-size="14" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">sin metric views</text>
 <rect x="686" y="64" width="168" height="68" rx="6" fill="#FFFFFF"/>
 <rect x="686" y="64" width="168" height="68" rx="6" fill="#E5F5FB" stroke="#007AA6" stroke-width="1.6"/>
-<text x="770" y="95" fill="#003865" font-size="17" font-weight="600" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" text-anchor="middle">Genie</text>
-<text x="770" y="115" fill="#5F6B7A" font-size="13" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">Dos rondas</text>
-<text x="770" y="252" fill="#003865" font-size="17" font-weight="600" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" text-anchor="middle">Genie Agents</text>
-<text x="770" y="278" fill="#1F2933" font-size="14" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">10 preguntas</text>
-<text x="770" y="302" fill="#5F6B7A" font-size="14" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">antes y después</text>
+<text x="770" y="95" fill="#003865" font-size="17" font-weight="600" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" text-anchor="middle">Ronda 2</text>
+<text x="770" y="115" fill="#5F6B7A" font-size="13" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">Con metric views</text>
+<text x="770" y="252" fill="#003865" font-size="17" font-weight="600" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" text-anchor="middle">SQL y Genie</text>
+<text x="770" y="278" fill="#1F2933" font-size="14" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">crea 3 metric views</text>
+<text x="770" y="302" fill="#5F6B7A" font-size="14" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">y repite las 10</text>
 <rect x="896" y="64" width="168" height="68" rx="6" fill="#FFFFFF"/>
 <rect x="896" y="64" width="168" height="68" rx="6" fill="#FFFFFF" stroke="#003865" stroke-width="1.2"/>
 <text x="980" y="95" fill="#003865" font-size="17" font-weight="600" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" text-anchor="middle">Discover</text>
-<text x="980" y="115" fill="#5F6B7A" font-size="13" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">Dominios</text>
+<text x="980" y="115" fill="#5F6B7A" font-size="13" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">Gobierno</text>
 <text x="980" y="252" fill="#003865" font-size="17" font-weight="600" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif" text-anchor="middle">Discover</text>
-<text x="980" y="278" fill="#1F2933" font-size="14" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">4 dominios y</text>
-<text x="980" y="302" fill="#5F6B7A" font-size="14" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">certificar la métrica</text>
+<text x="980" y="278" fill="#1F2933" font-size="14" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">dominios y Pages</text>
+<text x="980" y="302" fill="#5F6B7A" font-size="14" font-family="'Segoe UI', 'Selawik', sans-serif" text-anchor="middle">wikis y certificación</text>
 <line x1="40" y1="380" x2="1080" y2="380" stroke="#DBE3E9" stroke-width="1"/>
 <text x="40" y="414" fill="#5F6B7A" font-size="13" font-family="'Segoe UI Semibold', 'Segoe UI', 'Selawik Semibold', 'Selawik', sans-serif">LEYENDA</text>
 <path d="M150,410 H180" stroke="#5F6B7A" stroke-width="1.6" marker-end="url(#arrow)"/>

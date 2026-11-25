@@ -1,0 +1,13 @@
+{
+  "titulo": "Cómo se crea una Page del taller",
+  "zona_pasos": "PASOS",
+  "zona_quien": "QUÉ PULSAR",
+  "foco_leyenda": "Resultado: Genie la cita",
+  "pasos": [
+    {"nombre": "Abrir", "sub": "Discover y Pages", "rol": "Discover, Pages", "linea2": "filtro Pages"},
+    {"nombre": "Crear", "sub": "Una por término", "rol": "Create page", "linea2": "elige el dominio"},
+    {"nombre": "Completar", "sub": "Campos y cuerpo", "rol": "Editor de Pages", "linea2": "Synonyms, Description", "linea3": "y Related assets"},
+    {"nombre": "Publicar", "sub": "De borrador a visible", "rol": "Publish", "linea2": "o importa en bloque", "linea3": "con Genie Code"},
+    {"nombre": "Certificar", "sub": "Opcional", "rol": "Menú de la Page", "linea2": "Assign certification", "foco": true}
+  ]
+}

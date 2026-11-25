@@ -416,7 +416,7 @@
     {
       "tipo": "diagrama",
       "titulo": "El taller va de datos vacíos a un Genie que entiende",
-      "notas": "Orden real de ejecución, probado en un workspace de Databricks Free Edition. 1) En el SQL Editor se ejecuta sql/00, que crea los esquemas comercial, producto, logistica y finanzas en el catálogo workspace, y luego el notebook 01_generar_datos con Serverless, que crea las siete tablas. 2) El notebook 02_aplicar_ontologia aplica comentarios, tags y llaves PK y FK; detecta solo la ruta del YAML. 3) sql/01_metric_view_ventas crea workspace.comercial.mv_ventas. 4) En Genie Agents se crea el agente con las siete tablas y se hacen dos rondas de las mismas diez preguntas: la primera sin la metric view ni instrucciones, la segunda con ambas. 5) En Discover se crean los cuatro dominios y se certifica la metric view. Cada paso usa lo que creó el anterior, por eso el orden importa. Todo el material está en el repositorio ontology-databricks y la guía paso a paso en docs/guia_laboratorio.md.",
+      "notas": "Orden de ejecución del taller, el mismo de docs/guia_laboratorio.md. 1) En el SQL Editor se ejecuta sql/00, que crea los esquemas comercial, producto, logistica y finanzas en el catálogo workspace, y luego el notebook 01_generar_datos con Serverless, que crea las siete tablas. 2) El notebook 02_aplicar_ontologia aplica comentarios, tags y llaves PK y FK. 3) Ronda 1: en Genie Agents se crea el agente con las siete tablas, sin metric views ni instrucciones, y se hacen las diez preguntas. 4) Ronda 2: se ejecutan sql/01, sql/02 y sql/03 (las tres metric views), se agregan al agente con las instrucciones y se repiten las diez preguntas. 5) Discover: se crean los cuatro dominios y las catorce Pages del glosario, se documentan las tablas con wikis y se certifican las tablas y las metric views. Cada paso usa lo que creó el anterior, por eso el orden importa.",
       "ruta": "diagramas/taller_flujo.svg"
     },
     {
@@ -463,7 +463,7 @@
         },
         {
           "titulo": "Descripciones",
-          "texto": "Comentarios de tabla y columna para entender cada campo.",
+          "texto": "Comentarios de tabla y columna, y un wiki por tabla.",
           "icono": "libro"
         },
         {
@@ -473,17 +473,17 @@
         },
         {
           "titulo": "Métricas",
-          "texto": "Metric view `mv_ventas` con ventas netas y margen.",
+          "texto": "Tres metric views con nueve medidas: ventas, entregas y cartera.",
           "icono": "grafico"
         },
         {
-          "titulo": "Sinónimos",
-          "texto": "Comprador es cliente y lead time es días de entrega.",
+          "titulo": "Glosario y sinónimos",
+          "texto": "Catorce Pages que Genie prefiere y cita, con sus sinónimos.",
           "icono": "conversacion"
         },
         {
-          "titulo": "Evaluación",
-          "texto": "Diez preguntas de prueba, antes y después.",
+          "titulo": "Certificación",
+          "texto": "Tablas y metric views certificadas, que Genie prioriza.",
           "icono": "check"
         }
       ],
@@ -507,7 +507,7 @@
         "etiqueta": "Ronda 2",
         "titulo": "Con metric view e instrucciones",
         "puntos": [
-          "Se agrega `mv_ventas` desde la pestaña Metric views",
+          "Se agregan las 3 metric views desde la pestaña Metric views",
           "Instrucciones, sinónimos y SQL de ejemplo en el agente",
           "Las mismas diez preguntas, con las mismas palabras",
           "Se compara con la ronda 1 y con la referencia"
@@ -532,12 +532,12 @@
         },
         {
           "titulo": "Logística",
-          "texto": "Subdominio despachos. Asset: despachos.",
+          "texto": "Subdominio despachos. Assets: despachos y mv_logistica.",
           "icono": "logistica"
         },
         {
           "titulo": "Finanzas",
-          "texto": "Subdominio facturación. Asset: facturas.",
+          "texto": "Subdominio facturación. Assets: facturas y mv_finanzas.",
           "icono": "dinero"
         }
       ],
@@ -548,6 +548,71 @@
       "titulo": "Los dominios de Discover se crean en cinco pasos",
       "ruta": "diagramas/dominios_pasos.svg",
       "notas": "Pasos de la documentación de dominios. Create domain está arriba a la derecha en Discover; el origen es New tag, que crea la tag al mismo tiempo. Add to Domain agrega assets de uno en uno desde la pestaña Catalog (o el esquema completo). Create subdomain con Create a tag antepone la tag del padre. El dominio nace en borrador y solo lo ve su creador: Edit Sections y luego Publish. Después se prueba el filtro Domain en Discover. Para completar el ejercicio se certifica mv_ventas con Assign certification. Si el botón Create domain no aparece, puede que los dominios no estén habilitados en Free Edition."
+    },
+    {
+      "tipo": "tarjetas",
+      "titulo": "Catorce Pages cubren los términos de los cuatro dominios",
+      "items": [
+        {
+          "titulo": "Comercial",
+          "texto": "Cliente, Segmento, Pedido, Pedido cancelado, Canal de venta, Ventas netas y Margen.",
+          "icono": "empresa"
+        },
+        {
+          "titulo": "Producto",
+          "texto": "Producto y Categoría.",
+          "icono": "tabla"
+        },
+        {
+          "titulo": "Logística",
+          "texto": "Despacho, Días de entrega y Devolución.",
+          "icono": "logistica"
+        },
+        {
+          "titulo": "Finanzas",
+          "texto": "Factura y Cartera vencida.",
+          "icono": "dinero"
+        }
+      ],
+      "notas": "El glosario está en ontology/glosario.yml y de ahí se generan, con herramientas/generar_paginas.py, un archivo por Page en docs/paginas/ y uno consolidado (_todas_las_paginas.md) para Bulk import pages. Cada Page trae los campos de Discover: Domain, Owner, Synonyms, Description, la definición y los Related assets. Son definiciones del ejemplo del taller, no de Corona. Cuatro de ellas (Ventas netas, Margen, Días de entrega y Cartera vencida) coinciden con medidas de las metric views, así que Genie encuentra la misma definición en la Page y en la metric view. Cuando la Page está publicada, Genie One la prefiere sobre lo aprendido y la cita en la respuesta."
+    },
+    {
+      "tipo": "diagrama",
+      "titulo": "Cómo se crea una Page del taller",
+      "ruta": "diagramas/pages_creacion.svg",
+      "notas": "Pasos según la documentación de Pages: Discover, Pages, Create page; se elige el dominio y se completan los campos (Synonyms, Description, el cuerpo y los Related assets); Save as draft para guardar o Publish para publicar. Alternativa para las catorce de una vez: en el panel de Genie Code del editor de Pages, Bulk import pages, adjuntando docs/paginas/_todas_las_paginas.md; cada borrador debe revisarse antes de publicar. Una Page publicada puede certificarse con Assign certification desde su menú, con permiso de curator. No incluir datos personales ni sensibles. Las Pages pueden no estar habilitadas en Free Edition: verificarlo antes del taller."
+    },
+    {
+      "tipo": "kpis",
+      "titulo": "Al terminar, la ontología tiene cuatro piezas gobernadas",
+      "items": [
+        {
+          "valor": "4",
+          "texto": "Dominios en Discover, con cinco subdominios",
+          "icono": "jerarquia"
+        },
+        {
+          "valor": "14",
+          "texto": "Pages, una por término de negocio",
+          "icono": "documento"
+        },
+        {
+          "valor": "3",
+          "texto": "Metric views con nueve medidas",
+          "icono": "grafico"
+        },
+        {
+          "valor": "7",
+          "texto": "Tablas con wiki y certificación",
+          "icono": "check"
+        }
+      ],
+      "conclusion": {
+        "titulo": "Prueba final:",
+        "texto": "Con las Pages publicadas y los assets certificados, se repiten las preguntas 1, 5 y 9 y se observa si Genie cita las Pages.",
+        "estilo": "info"
+      },
+      "notas": "Resumen de lo que queda construido: cuatro dominios (comercial, producto, logistica y finanzas) con cinco subdominios, catorce Pages del glosario, tres metric views (ventas, logística y finanzas) con nueve medidas, y siete tablas con wiki y certificación; las metric views también se certifican. Los números salen de ontology/ontologia.yml, ontology/glosario.yml y sql/01 a sql/04. La prueba final repite las preguntas de ventas netas, cartera vencida del segmento Corporativo y lead time, que son las que más dependen de definiciones de negocio. Nada de esto se ha ejecutado todavía en un workspace real: las Pages, los wikis y la certificación dependen de lo que esté habilitado en Free Edition."
     },
     {
       "tipo": "tarjetas",
