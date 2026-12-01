@@ -1,18 +1,28 @@
-# 🧠 Genie Ontology en Databricks: taller práctico
+# 🧠 Databricks Genie Ontology: taller práctico de ontología, metric views y gobierno de datos
 
 ![Databricks](https://img.shields.io/badge/Databricks-Unity%20Catalog-FF3621?logo=databricks&logoColor=white)
 ![Genie](https://img.shields.io/badge/Genie-Agents-1B3139)
 ![Datos](https://img.shields.io/badge/datos-100%25%20sint%C3%A9ticos-2ea44f)
 ![Licencia](https://img.shields.io/badge/licencia-MIT-blue)
 
-Taller para comprobar **cuánto mejora Databricks Genie cuando le das una ontología completa**: dominios y subdominios,
-glosario de negocio (Pages), metric views, wikis y certificación, todo sobre Unity Catalog.
+Taller de código abierto para comprobar **cuánto mejora Databricks Genie (AI/BI Genie Agents) cuando le das una ontología completa**:
+dominios y subdominios de Discover, glosario de negocio (Pages), **metric views** (capa semántica), wikis, tags, llaves PK/FK y
+certificación de assets, todo sobre **Unity Catalog**. Reduce las alucinaciones del *text-to-SQL* y hace que las respuestas sean consistentes.
 Funciona en **Databricks Free Edition**.
+
+> **English:** hands-on lab to measure how an ontology (domains, business glossary pages, metric views, wikis, certification) improves
+> Databricks Genie answers on Unity Catalog. Synthetic data, SQL + PySpark notebooks, ready-to-use Genie instructions and a 10-question benchmark.
+
+**Palabras clave:** Databricks Genie · Genie Agents · ontología · semantic layer · metric views · Unity Catalog · Discover · gobierno de datos · data governance · text-to-SQL · AI/BI · glosario de negocio · certificación de datos.
 
 > Todos los datos se generan con un notebook y son **sintéticos**. El repo no contiene información de ninguna empresa real.
 
-![Una respuesta de Genie que cita una Page del glosario](docs/img/genie_respuesta_page.png)
+![Respuesta de Databricks Genie que cita una Page del glosario de negocio con dominio y sinónimos](docs/img/genie_respuesta_page.png)
 <sub>Genie responde apoyándose en una Page del glosario (dominio, sinónimos y descripción). Captura de la interfaz de Databricks.</sub>
+
+## 📑 Contenido
+
+[El caso](#-el-caso) · [Modelo de datos](#️-modelo-de-datos) · [Requisitos](#-requisitos) · [Paso a paso](#-paso-a-paso) · [Las 10 preguntas](#-las-10-preguntas) · [Preguntas frecuentes](#-preguntas-frecuentes) · [Si algo falla](#️-si-algo-falla) · [Estructura](#-estructura-del-repo) · [Adáptalo](#-adáptalo-a-tu-caso)
 
 ## 📖 El caso
 
@@ -78,7 +88,7 @@ erDiagram
 
 En el workspace: **Workspace → Create → Git folder** y pega la URL de este repo.
 
-![Git folder con el repositorio](docs/img/01_git_folder.png)
+![Git folder de Databricks con el repositorio ontology-databricks clonado](docs/img/01_git_folder.png)
 
 ### 2. Crear los esquemas y los datos
 
@@ -95,15 +105,15 @@ y aplica comentarios, tags (`dominio`, `subdominio`) y llaves PK/FK en Unity Cat
 
 Menú lateral → **Genie Agents → New → Select tables manually**.
 
-![Crear el agente](docs/img/04_crear_agente.png)
+![Crear un Genie Agent en Databricks con Select tables manually](docs/img/04_crear_agente.png)
 
 Elige las 7 tablas, **sin metric views y sin instrucciones**:
 
-![Conectar los datos](docs/img/05_conectar_datos.png)
+![Selector de tablas de Unity Catalog para el Genie Agent](docs/img/05_conectar_datos.png)
 
 Revisa en *Resources* que cada tabla muestre el catálogo y esquema correctos:
 
-![Recursos del agente](docs/img/07_agente_recursos.png)
+![Pestaña Resources del Genie Agent con las tablas del catálogo](docs/img/07_agente_recursos.png)
 
 Haz las 10 preguntas de [`genie/preguntas_prueba.md`](genie/preguntas_prueba.md), **un chat nuevo por pregunta**, y compara con
 [`genie/consultas_referencia.sql`](genie/consultas_referencia.sql). Anota cuántas salen bien.
@@ -118,29 +128,29 @@ Ejecuta en el SQL Editor [`sql/01`](sql/01_metric_view_ventas.sql), [`sql/02`](s
 Agrega las 3 metric views al agente (pestaña *Metric views* del selector), pega [`genie/instrucciones_genie.md`](genie/instrucciones_genie.md)
 en *Instructions* y repite **las mismas 10 preguntas** en el mismo modo (Agent o Chat).
 
-![Configuración del agente](docs/img/06_agente_about.png)
+![Configuración del Genie Agent: About, Resources, Instructions y Examples](docs/img/06_agente_about.png)
 
 ### 7. Discover: dominios, Pages, wikis y certificación
 
 **Dominios.** *Discover → Create → Create domain*, uno por dominio de la ontología.
 
-![Menú Create de Discover](docs/img/02_discover_crear.png)
-![Dominios creados](docs/img/03_dominios_creados.png)
+![Menú Create de Databricks Discover para crear dominios y Pages](docs/img/02_discover_crear.png)
+![Dominios comercial, producto, logística y finanzas creados en Discover](docs/img/03_dominios_creados.png)
 
 **Pages (glosario).** *Create → Create page*. El contenido de cada una está listo en [`docs/paginas/`](docs/paginas)
 (o todas juntas en `_todas_las_paginas.md`).
 
-![Ejemplo de una Page](docs/img/08_page_ejemplo.png)
+![Editor de una Page del glosario en Databricks Discover](docs/img/08_page_ejemplo.png)
 
 **Wikis.** En cada tabla, pestaña *Overview*, pega el texto de [`docs/wikis/`](docs/wikis).
 
-![Wiki en una tabla](docs/img/wiki_overview.png)
+![Wiki en la pestaña Overview de una tabla de Unity Catalog](docs/img/wiki_overview.png)
 
 **Certificación.** Con [`sql/04_certificar.sql`](sql/04_certificar.sql) o desde la interfaz:
 
 | Asignar certificación | Buscar lo certificado |
 |---|---|
-| ![Asignar certificación](docs/img/cert_dialogo.png) | ![Búsqueda de certificadas](docs/img/09_busqueda_certificadas.png) |
+| ![Diálogo para certificar una tabla en Unity Catalog](docs/img/cert_dialogo.png) | ![Búsqueda de tablas certificadas en Catalog Explorer](docs/img/09_busqueda_certificadas.png) |
 
 ### 8. Prueba final
 
@@ -151,6 +161,23 @@ Con las Pages publicadas y los assets certificados, repite las preguntas 1, 5 y 
 Cubren métricas, joins de varias tablas, sinónimos y una pregunta trampa
 (*¿cuál es el salario promedio de los clientes?*) que Genie debe responder diciendo que no hay información.
 Detalle en [`genie/preguntas_prueba.md`](genie/preguntas_prueba.md).
+
+## ❓ Preguntas frecuentes
+
+**¿Qué es una ontología en Databricks Genie?**
+Es el contexto de negocio que rodea a las tablas: dominios, definiciones de términos (Pages), métricas únicas (metric views), sinónimos, llaves entre tablas y certificación. Genie lo usa para entender qué significa cada pregunta.
+
+**¿Qué son las metric views de Unity Catalog?**
+Vistas que definen una métrica una sola vez (por ejemplo *ventas netas*) y se consultan con `MEASURE()`. Genie, dashboards y SQL calculan lo mismo.
+
+**¿Necesito una cuenta de pago?**
+No. Todo el taller corre en Databricks Free Edition con datos sintéticos.
+
+**¿Puedo usarlo con mis propias tablas?**
+Sí: edita `ontology/ontologia.yml` y `ontology/glosario.yml` y consulta la sección *Adáptalo a tu caso*.
+
+**¿Cuánto tarda?**
+Cerca de una a dos horas, incluidas las dos rondas de preguntas.
 
 ## 🛠️ Si algo falla
 
