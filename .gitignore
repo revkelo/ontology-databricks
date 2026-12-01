@@ -7,12 +7,6 @@ __pycache__/
 .vscode/
 
 # Presentación: renders temporales y el respaldo local de la skill (no se suben)
-presentacion/revision*/
-presentacion/guia_ejecucion/revision/
-presentacion/skill-respaldo/
 
 # Imágenes que ninguna presentación ni guía usa
-presentacion/imgs/cert_menu_page.png
-presentacion/imgs/snippet_recorte.png
-presentacion/guia_ejecucion/imgs/cert_menu_page.png
-presentacion/guia_ejecucion/imgs/mv_editor.png
+ontology-databricks/

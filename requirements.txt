@@ -1,0 +1,2 @@
+# Solo para herramientas/generar_paginas.py (los notebooks corren dentro de Databricks)
+pyyaml>=6.0
